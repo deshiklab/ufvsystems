@@ -1,10 +1,12 @@
 name: Deploy preview to GitHub Pages
 
-# Builds the static export and publishes it to GitHub Pages, so every push to a
-# working branch produces a shareable, always-on preview URL.
+# Builds the site as a static export and publishes it to GitHub Pages, so every
+# push to a working branch produces a shareable, always-on preview URL.
 #
-# The URL is written to the run summary and to a `preview-url` deployment, so it
-# is visible on the Actions run page and under the repo's Deployments.
+# GitHub Pages has to be enabled once for the repository:
+#   Settings -> Pages -> Build and deployment -> Source: GitHub Actions
+# Until then this workflow still builds, typechecks and uploads the site as a
+# downloadable `static-site` artifact, and says so in the run summary.
 
 on:
   push:
@@ -26,6 +28,8 @@ jobs:
   build:
     name: Build static export
     runs-on: ubuntu-latest
+    outputs:
+      pages_enabled: ${{ steps.probe.outputs.enabled }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -44,13 +48,35 @@ jobs:
 
       - name: Build
         env:
-          # GitHub Pages project sites live under /<repo>/, so assets and links
-          # need that prefix. A custom domain or user site sets this to "".
+          # Project sites are served from /<repo>/; a custom domain uses "".
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
         run: node scripts/export-static.mjs
 
-      # Always keep the built site downloadable, even if Pages is not enabled
-      # for this repository yet.
+      - name: Check that Pages is enabled
+        id: probe
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh api "repos/${{ github.repository }}/pages" >/dev/null 2>&1; then
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            {
+              echo "### ✅ Build succeeded — Pages is not enabled yet"
+              echo ""
+              echo "The site built and is attached to this run as the **static-site** artifact."
+              echo ""
+              echo "To publish it as a live URL, enable Pages once:"
+              echo ""
+              echo "1. Open <https://github.com/${{ github.repository }}/settings/pages>"
+              echo "2. Set **Source** to **GitHub Actions** and save"
+              echo "3. Re-run this workflow"
+              echo ""
+              echo "The site will then be live at <https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/>"
+            } >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      # Always keep the built site downloadable, even when Pages is off.
       - name: Upload build artifact
         uses: actions/upload-artifact@v4
         with:
@@ -59,14 +85,11 @@ jobs:
           retention-days: 7
 
       - name: Configure Pages
+        if: steps.probe.outputs.enabled == 'true'
         uses: actions/configure-pages@v5
-        with:
-          # Turns GitHub Pages on (build from Actions) the first time this runs.
-          # Needs a repository admin token; if the org blocks it, enable Pages
-          # once under Settings -> Pages -> Build and deployment -> GitHub Actions.
-          enablement: true
 
       - name: Upload Pages artifact
+        if: steps.probe.outputs.enabled == 'true'
         uses: actions/upload-pages-artifact@v3
         with:
           path: out
@@ -74,18 +97,17 @@ jobs:
   deploy:
     name: Deploy to Pages
     needs: build
+    if: needs.build.outputs.pages_enabled == 'true'
     runs-on: ubuntu-latest
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
-    outputs:
-      page_url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - name: Deploy
         id: deployment
         uses: actions/deploy-pages@v4
 
-      - name: Publish preview link
+      - name: Publish preview links
         run: |
           URL="${{ steps.deployment.outputs.page_url }}"
           {
@@ -96,8 +118,8 @@ jobs:
             echo "| Route | Link |"
             echo "| --- | --- |"
             echo "| Home | <${URL}> |"
-            echo "| Platforms | <${URL}products/> |"
             echo "| Services | <${URL}services/> |"
+            echo "| Platforms | <${URL}products/> |"
             echo "| Academy & MRO | <${URL}academy-mro/> |"
             echo "| Partners | <${URL}partners/> |"
             echo "| Compliance | <${URL}compliance/> |"
