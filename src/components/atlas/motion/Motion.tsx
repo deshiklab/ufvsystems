@@ -236,9 +236,13 @@ export function CountUp({
     const run = () => {
       const start = performance.now();
       const step = (now: number) => {
-        const t = Math.min(1, (now - start) / duration);
+        // A rAF timestamp can predate the performance.now() read above, which
+        // made t negative, the cubic ease negative, and the counter render
+        // values like "-147%" for a frame. Clamp the progress to [0, 1] and
+        // the result to [0, target].
+        const t = Math.min(1, Math.max(0, (now - start) / duration));
         const eased = 1 - Math.pow(1 - t, 3);
-        const current = Math.round(target * eased);
+        const current = Math.min(target, Math.max(0, Math.round(target * eased)));
         setDisplay(`${current.toLocaleString("en-GB")}${suffix}`);
         if (t < 1) frame = requestAnimationFrame(step);
       };
