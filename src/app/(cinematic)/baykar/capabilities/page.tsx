@@ -1,8 +1,22 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader } from "@/components/baykar/ui/PageHeader";
+import { cinematicBackdrops } from "@/data/media";
 import { ClosingPlate } from "@/components/baykar/sections/ClosingBands";
 import { getServicePillars } from "@/lib/cmsClient";
+
+/**
+ * The data layer writes CTAs for the editorial routes (`/products`, `/contact`,
+ * `/academy-mro`). This version has its own equivalents, and pillar three's CTA
+ * is an in-page anchor, so map them explicitly rather than prefixing blindly —
+ * prefixing produced `/baykar/products`, which is a 404 in this edition.
+ */
+const CINEMATIC_CTA: Record<string, string> = {
+  "/products": "/baykar/platforms",
+  "/contact?intent=daas_rental": "/baykar/contact",
+  "/services#pillar-03": "#pillar-03",
+  "/academy-mro": "/baykar/academy",
+};
 
 export const metadata = {
   title: "Capabilities",
@@ -16,6 +30,11 @@ export default async function CinematicCapabilitiesPage() {
   return (
     <>
       <PageHeader
+        image={{
+          url: cinematicBackdrops.capabilities.url,
+          alt: "",
+        }}
+        priority
         eyebrow="Capability file"
         title="Four divisions, one supplier, no gap between the aircraft and the service around it."
         description="Manufacturing, field operations, autonomy software and lifecycle support sit inside one company. A buyer can start with an airframe, an operations contract, a software integration or a training programme."
@@ -77,7 +96,7 @@ export default async function CinematicCapabilitiesPage() {
                 </div>
 
                 <Link
-                  href={pillar.cta.href.replace(/^\//, "/baykar/")}
+                  href={CINEMATIC_CTA[pillar.cta.href] ?? "/baykar/capabilities"}
                   className="link-rule mt-6 inline-flex font-display text-[10px] tracking-[0.18em] text-muted uppercase hover:text-ink"
                 >
                   {pillar.cta.label}

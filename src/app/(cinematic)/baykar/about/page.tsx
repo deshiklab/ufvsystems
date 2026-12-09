@@ -1,4 +1,5 @@
 import { PageHeader, FactStrip } from "@/components/baykar/ui/PageHeader";
+import { cinematicBackdrops } from "@/data/media";
 import { RoadmapBand, ClosingPlate } from "@/components/baykar/sections/ClosingBands";
 import { getGovernanceItems, getLeadershipProfiles, getRoadmapPhases, getSiteConfig } from "@/lib/cmsClient";
 
@@ -25,6 +26,11 @@ export default async function CinematicAboutPage() {
   return (
     <>
       <PageHeader
+        image={{
+          url: cinematicBackdrops.about.url,
+          alt: "",
+        }}
+        priority
         eyebrow="The company"
         title="An aircraft company built around a river delta."
         description={config.positioningStatement}

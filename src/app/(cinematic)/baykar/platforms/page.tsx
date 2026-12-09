@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader, FactStrip } from "@/components/baykar/ui/PageHeader";
+import { cinematicBackdrops } from "@/data/media";
 import { ClosingPlate } from "@/components/baykar/sections/ClosingBands";
 import { getPlatforms, getProcurementModels } from "@/lib/cmsClient";
 
@@ -18,6 +19,11 @@ export default async function CinematicPlatformsPage() {
   return (
     <>
       <PageHeader
+        image={{
+          url: cinematicBackdrops.platforms.url,
+          alt: "",
+        }}
+        priority
         eyebrow="Aircraft · payloads · kits"
         title="Nine airframes in production, and the supply chain behind all of them."
         description="Every platform here is in service or in qualified production. Each ships as a flight-tested unit, a semi-knocked-down kit or a component-level kit."

@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader, FactStrip } from "@/components/baykar/ui/PageHeader";
+import { cinematicBackdrops } from "@/data/media";
 import { ClosingPlate } from "@/components/baykar/sections/ClosingBands";
 import { getCourses, getMroTiers } from "@/lib/cmsClient";
 
@@ -16,6 +17,11 @@ export default async function CinematicAcademyPage() {
   return (
     <>
       <PageHeader
+        image={{
+          url: cinematicBackdrops.academy.url,
+          alt: "",
+        }}
+        priority
         eyebrow="Academy & lifecycle support"
         title="An aircraft is only useful if the crew is certified and the fleet stays serviceable."
         description="Training runs on the same benches and procedures as production. The MRO workshop keeps those aircraft flying, with three AMC tiers that put a number against availability."

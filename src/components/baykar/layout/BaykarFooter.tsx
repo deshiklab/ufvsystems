@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { LogoMark } from "@/components/ui/Logo";
+import { cinematicBackdrops } from "@/data/media";
 import type { SiteConfig } from "@/types/cms";
 
 /**
@@ -16,6 +18,7 @@ export function BaykarFooter({ config }: { config: SiteConfig }) {
       title: "Platforms",
       links: [
         { label: "All platforms", href: "/baykar/platforms" },
+        { label: "Configure a build", href: "/baykar/configure" },
         { label: "Agricultural UAVs", href: "/baykar/platforms" },
         { label: "VTOL & Fixed-Wing", href: "/baykar/platforms" },
         { label: "Payloads & GCS", href: "/baykar/platforms" },
@@ -42,7 +45,26 @@ export function BaykarFooter({ config }: { config: SiteConfig }) {
   ];
 
   return (
-    <footer className="border-t border-border bg-paper">
+    <footer className="relative isolate overflow-hidden border-t border-border bg-paper">
+      {/* Night apron behind the closing plate. Heavily scrimmed: the footer is
+          small type in four columns, and the photograph is only there to stop
+          the page ending on a flat black rectangle. */}
+      <Image
+        src={cinematicBackdrops.footer.url}
+        alt=""
+        fill
+        sizes="100vw"
+        className="absolute inset-0 -z-20 object-cover object-center"
+      />
+      <div
+        className="absolute inset-0 -z-10"
+        style={{
+          background:
+            "linear-gradient(to bottom, rgb(10 11 13 / 0.82) 0%, rgb(10 11 13 / 0.66) 45%, rgb(10 11 13 / 0.92) 100%)",
+        }}
+        aria-hidden="true"
+      />
+
       <div className="shell py-14 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">

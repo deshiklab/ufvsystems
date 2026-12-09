@@ -1,5 +1,6 @@
 import { ShieldCheck } from "lucide-react";
 import { PageHeader, FactStrip } from "@/components/baykar/ui/PageHeader";
+import { cinematicBackdrops } from "@/data/media";
 import { ClosingPlate } from "@/components/baykar/sections/ClosingBands";
 import { getComplianceAuthorities } from "@/lib/cmsClient";
 
@@ -15,6 +16,11 @@ export default async function CinematicCompliancePage() {
   return (
     <>
       <PageHeader
+        image={{
+          url: cinematicBackdrops.compliance.url,
+          alt: "",
+        }}
+        priority
         eyebrow="Regulatory clearance"
         title="Every flight we sell sits inside a documented approval chain."
         description="Airspace, spectrum, controlled items and skills accreditation are four separate approvals from four separate bodies. We map all four before a contract is signed, not after."

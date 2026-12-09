@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { PageHeader, FactStrip } from "@/components/baykar/ui/PageHeader";
+import { cinematicBackdrops } from "@/data/media";
 import { ClosingPlate } from "@/components/baykar/sections/ClosingBands";
 import { getPartnershipHighlights, getPartnerTracks } from "@/lib/cmsClient";
 
@@ -19,6 +20,11 @@ export default async function CinematicPartnersPage() {
   return (
     <>
       <PageHeader
+        image={{
+          url: cinematicBackdrops.partners.url,
+          alt: "",
+        }}
+        priority
         eyebrow="Partnership, JV & investment"
         title="Three ways to work with us, and the paperwork to prove each one is real."
         description="Manufacturing capacity, sovereign-clearance supply and capital partnerships are different conversations with different diligence needs. Each track states what we bring, what we need, and how many weeks it takes."

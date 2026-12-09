@@ -104,3 +104,28 @@ export const airframeGallery: MediaAsset[] = [
   ...Object.values(airframeMedia),
   ...Object.values(fieldMedia),
 ];
+
+/* -------------------------------------------------------------------------- */
+/*  Cinematic version — page backdrops                                       */
+/* -------------------------------------------------------------------------- */
+
+/**
+ * Full-bleed masthead and footer photography for `/baykar`.
+ *
+ * These are shot or graded almost black on purpose and always sit under a scrim
+ * in `PageHeader`, because they carry white headline type at up to 5rem. They
+ * are context, not content: no caption, no attribution, decorative to a screen
+ * reader (`alt=""`) since the headline beside them already says what the page is.
+ */
+export const cinematicBackdrops = {
+  hero: asset("cinematic/bg-hero.jpg", "", 1376, 768),
+  platforms: asset("cinematic/bg-platforms.jpg", "", 1376, 768),
+  capabilities: asset("cinematic/bg-capabilities.jpg", "", 1376, 768),
+  academy: asset("cinematic/bg-academy.jpg", "", 1376, 768),
+  partners: asset("cinematic/bg-partners.jpg", "", 1376, 768),
+  compliance: asset("cinematic/bg-compliance.jpg", "", 1376, 768),
+  about: asset("cinematic/bg-about.jpg", "", 1376, 768),
+  contact: asset("cinematic/bg-contact.jpg", "", 1376, 768),
+  configure: asset("cinematic/bg-configure.jpg", "", 1376, 768),
+  footer: asset("cinematic/bg-footer.jpg", "", 1584, 672),
+} as const;

@@ -40,6 +40,7 @@ export const viewport: Viewport = {
 
 const NAV = [
   { label: "Platforms", href: "/baykar/platforms" },
+  { label: "Configure", href: "/baykar/configure" },
   { label: "Capabilities", href: "/baykar/capabilities" },
   { label: "Academy & MRO", href: "/baykar/academy" },
   { label: "Partners", href: "/baykar/partners" },

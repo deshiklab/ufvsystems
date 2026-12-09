@@ -24,7 +24,9 @@ import {
   type BuildSelection,
   type CustomizerStepId,
 } from "@/data/customizer";
+import Image from "next/image";
 import { AirframePlan, MassEnvelope, RadialMeter } from "@/components/atlas/viz/Diagrams";
+import { airframeMedia, fieldMedia } from "@/data/media";
 import { postInquiry } from "@/lib/inquiryClient";
 import type { InquiryResponse } from "@/types/cms";
 
@@ -43,10 +45,35 @@ import type { InquiryResponse } from "@/types/cms";
 const STEPS = customizerSteps;
 const AIRFRAMES = airframeBases;
 
+/**
+ * A photograph for each base airframe. The configurator's own diagram carries
+ * the engineering geometry; these carry what the thing actually looks like in
+ * the field, which is what a buyer is really choosing between.
+ */
+const AIRFRAME_PHOTO: Record<string, { url: string; alt: string }> = {
+  "nano-scout": airframeMedia.s1,
+  "small-multirotor": airframeMedia.m8,
+  "medium-lift": airframeMedia.h30,
+  "agri-heavy": fieldMedia.ag25Spraying,
+  "vtol-fixed": fieldMedia.v15Flight,
+};
+
+const FLEET_PHOTO = airframeMedia.core;
+
 const usd = (n: number) =>
   `US$ ${n.toLocaleString("en-GB", { maximumFractionDigits: 0 })}`;
 
-export function DroneCustomizer({ defaultAirframe = "medium-lift" }: { defaultAirframe?: string }) {
+export function DroneCustomizer({
+  defaultAirframe = "medium-lift",
+  /** Edition the instance is mounted in, used for its internal links. */
+  basePath = "/atlas",
+  /** Canonical path of the page hosting the form, quoted on the inquiry. */
+  sourcePath = "/atlas/customizer",
+}: {
+  defaultAirframe?: string;
+  basePath?: string;
+  sourcePath?: string;
+}) {
   const [airframeId, setAirframeId] = useState<string>(defaultAirframe);
   const [choices, setChoices] = useState<Record<string, string[]>>({});
   const [activeIndex, setActiveIndex] = useState(0);
@@ -159,7 +186,7 @@ export function DroneCustomizer({ defaultAirframe = "medium-lift" }: { defaultAi
         procurementModel: "CBU",
         quantity: `${airframe.name} × 1`,
         consent: true,
-        source: `/atlas/customizer · ${configurationId}`,
+        source: `${sourcePath} · ${configurationId}`,
         droneBuild: {
           configurationId,
           summary,
@@ -244,7 +271,7 @@ export function DroneCustomizer({ defaultAirframe = "medium-lift" }: { defaultAi
             Configure another
           </button>
           <Link
-            href="/atlas/platforms"
+            href={`${basePath}/platforms`}
             className="inline-flex h-11 items-center gap-2 bg-cobalt px-5 text-[11px] font-medium tracking-[0.16em] text-[#06080c] uppercase transition-opacity hover:opacity-90"
           >
             Browse platforms
@@ -373,14 +400,23 @@ export function DroneCustomizer({ defaultAirframe = "medium-lift" }: { defaultAi
                   })}
                 </div>
 
+                {/* What the selected airframe actually is: one field photograph
+                    and the plan view generated from the chosen rotor count. */}
                 <div className="mt-6 grid gap-4 border-t border-border pt-5 sm:grid-cols-2">
-                  <div className="aspect-square max-w-[220px] border border-border bg-paper p-3">
-                    <AirframePlan
-                      rotors={Number((choices["rotorCount"]?.[0] ?? "rc-4").replace("rc-", "").split("-")[0])}
-                      className="opacity-90"
+                  <div className="relative aspect-[4/3] overflow-hidden border border-border bg-paper">
+                    <Image
+                      src={AIRFRAME_PHOTO[airframe.id]?.url ?? FLEET_PHOTO.url}
+                      alt={AIRFRAME_PHOTO[airframe.id]?.alt ?? FLEET_PHOTO.alt}
+                      fill
+                      sizes="(min-width: 640px) 50vw, 100vw"
+                      className="object-cover"
                     />
+                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0a0b0d]/85 to-transparent px-3 pt-8 pb-2 font-mono text-[9px] tracking-[0.16em] text-white/80 uppercase">
+                      {airframe.class} class · in service
+                    </span>
                   </div>
-                  <div className="self-center">
+
+                  <div className="min-w-0">
                     <p className="font-mono text-[9px] tracking-[0.18em] text-muted uppercase">
                       Selected airframe
                     </p>

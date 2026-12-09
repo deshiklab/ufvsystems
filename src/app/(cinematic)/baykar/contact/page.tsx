@@ -1,5 +1,6 @@
 import { Suspense } from "react";
 import { PageHeader } from "@/components/baykar/ui/PageHeader";
+import { cinematicBackdrops } from "@/data/media";
 import { SmartInquiryForm } from "@/components/forms/SmartInquiryForm";
 import { getInquiryDefinitions, getSiteConfig } from "@/lib/cmsClient";
 
@@ -15,6 +16,11 @@ export default async function CinematicContactPage() {
   return (
     <>
       <PageHeader
+        image={{
+          url: cinematicBackdrops.contact.url,
+          alt: "",
+        }}
+        priority
         eyebrow="Inquiry desk"
         title="Tell us what you need to fly, map, spray, inspect or build."
         description="Every inquiry is routed to a division rather than a general inbox, with a response target stated up front. If your requirement crosses two divisions, one programme lead owns it end to end."

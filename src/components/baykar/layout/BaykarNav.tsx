@@ -84,13 +84,13 @@ export function BaykarNav({
             </Link>
 
             <nav aria-label="Primary" className="hidden lg:block">
-              <ul className="flex items-center gap-7">
+              <ul className="flex items-center gap-5 xl:gap-7">
                 {nav.map((item) => (
                   <li key={item.label}>
                     <Link
                       href={item.href}
                       className={cn(
-                        "font-display text-[11px] font-medium tracking-[0.16em] uppercase transition-colors duration-300",
+                        "font-display text-[11px] font-medium tracking-[0.16em] whitespace-nowrap uppercase transition-colors duration-300",
                         pathname === item.href
                           ? "text-white"
                           : "text-white/70 hover:text-white",
@@ -104,7 +104,7 @@ export function BaykarNav({
             </nav>
 
             <div className="flex items-center gap-3">
-              <span className="hidden lg:inline-flex items-center gap-2">
+              <span className="hidden items-center gap-2 xl:inline-flex">
                 <Link
                   href="/"
                   className="font-display text-[9.5px] tracking-[0.2em] text-white/45 uppercase transition-colors hover:text-white"
@@ -129,11 +129,14 @@ export function BaykarNav({
                   Trace
                 </Link>
               </span>
+              {/* Primary action on this version is the configurator, not a mail
+                  link: a buyer who already knows what they need can specify it
+                  here and get a build sheet, rather than starting a thread. */}
               <Link
-                href="/baykar/contact"
+                href="/baykar/configure"
                 className="hidden h-9 items-center gap-2 bg-white px-4 font-display text-[10.5px] font-medium tracking-[0.16em] text-[#0a0b0d] uppercase transition-colors hover:bg-[#d7dbe1] sm:inline-flex"
               >
-                Get in touch
+                Configure
                 <ArrowUpRight className="size-3" strokeWidth={2} aria-hidden="true" />
               </Link>
 

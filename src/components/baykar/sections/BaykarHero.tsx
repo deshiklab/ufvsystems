@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Play } from "lucide-react";
 import { CtaLink } from "@/components/baykar/ui/Button";
 import type { HeroContent, StatBandItem } from "@/types/cms";
+import { cinematicBackdrops } from "@/data/media";
 
 /**
  * Full-bleed cinematic hero.
@@ -20,14 +21,16 @@ export function BaykarHero({
 }) {
   return (
     <section className="relative isolate min-h-[92svh] overflow-hidden bg-paper">
+      {/* Blue-hour delta frame rather than the daylight editorial hero: this
+          version's whole language is a dark frame with a lit subject, and the
+          daytime photograph read as a different site. */}
       <Image
-        src={hero.media.url}
+        src={cinematicBackdrops.hero.url}
         alt={hero.media.alt}
-        width={hero.media.width}
-        height={hero.media.height}
+        fill
         priority
         sizes="100vw"
-        className="absolute inset-0 -z-10 size-full object-cover"
+        className="absolute inset-0 -z-10 object-cover"
       />
       {/* Two-stop scrim: readable type at the top, solid base for the fact strip */}
       <div

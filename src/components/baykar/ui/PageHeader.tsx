@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -9,6 +10,12 @@ import type { ReactNode } from "react";
  * A cinematic alternative to a hero: the page title is set large at the top of
  * a dark field, with a hairline breadcrumb above it and an optional fact strip
  * pinned to the baseline.
+ *
+ * Every masthead carries a full-bleed photograph behind it. The images are shot
+ * or graded dark on purpose and sit under a two-stop scrim, because the headline
+ * is white text at up to 5rem — the photograph has to supply depth and place
+ * without ever competing with the type. Without a photograph the component
+ * falls back to the faint blue field it used before.
  */
 export function PageHeader({
   eyebrow,
@@ -16,6 +23,8 @@ export function PageHeader({
   description,
   crumbs = [],
   aside,
+  image,
+  priority = false,
   className,
 }: {
   eyebrow?: string;
@@ -23,19 +32,54 @@ export function PageHeader({
   description?: ReactNode;
   crumbs?: { label: string; href?: string }[];
   aside?: ReactNode;
+  /** Full-bleed backdrop. Omit for the plain dark field. */
+  image?: { url: string; alt: string };
+  /** Prioritise the image — use on the first masthead of a route. */
+  priority?: boolean;
   className?: string;
 }) {
   return (
     <section className={cn("relative overflow-hidden border-b border-border bg-paper", className)}>
-      {/* Very faint field so the top of every page reads as depth, not flat black */}
-      <div
-        className="pointer-events-none absolute inset-0 opacity-60"
-        style={{
-          background:
-            "radial-gradient(120% 90% at 15% -10%, rgb(0 87 255 / 0.10) 0%, rgb(10 11 13 / 0) 55%)",
-        }}
-        aria-hidden="true"
-      />
+      {image ? (
+        <>
+          <Image
+            src={image.url}
+            alt={image.alt}
+            fill
+            priority={priority}
+            sizes="100vw"
+            className="pointer-events-none object-cover object-center"
+          />
+          {/* Two scrims: a vertical one so the headline block is always readable,
+              and a lateral one so the type column stays clean on wide screens. */}
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to bottom, rgb(10 11 13 / 0.72) 0%, rgb(10 11 13 / 0.55) 45%, rgb(10 11 13 / 0.92) 100%)",
+            }}
+            aria-hidden="true"
+          />
+          <div
+            className="pointer-events-none absolute inset-0"
+            style={{
+              background:
+                "linear-gradient(to right, rgb(10 11 13 / 0.75) 0%, rgb(10 11 13 / 0.25) 55%, rgb(10 11 13 / 0.45) 100%)",
+            }}
+            aria-hidden="true"
+          />
+        </>
+      ) : (
+        /* Very faint field so the top of every page reads as depth, not flat black */
+        <div
+          className="pointer-events-none absolute inset-0 opacity-60"
+          style={{
+            background:
+              "radial-gradient(120% 90% at 15% -10%, rgb(0 87 255 / 0.10) 0%, rgb(10 11 13 / 0) 55%)",
+          }}
+          aria-hidden="true"
+        />
+      )}
 
       <div className="shell relative pt-28 pb-12 lg:pt-36 lg:pb-16">
         {crumbs.length > 0 && (
