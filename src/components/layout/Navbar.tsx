@@ -64,9 +64,16 @@ export async function Navbar() {
             <Link
               href="/baykar"
               title="Switch to the cinematic version"
-              className="mr-1 rounded px-2 py-1 text-[10.5px] font-medium tracking-[0.14em] text-muted/70 uppercase transition-colors hover:text-ink"
+              className="rounded px-2 py-1 text-[10.5px] font-medium tracking-[0.14em] text-muted/70 uppercase transition-colors hover:text-ink"
             >
               Cinematic
+            </Link>
+            <Link
+              href="/atlas"
+              title="Switch to the Atlas version: drone customiser and diagrams"
+              className="mr-1 rounded px-2 py-1 text-[10.5px] font-medium tracking-[0.14em] text-muted/70 uppercase transition-colors hover:text-ink"
+            >
+              Atlas
             </Link>
             <ButtonLink href="/partners" variant="quiet" size="sm" className="px-3">
               Partner

@@ -40,6 +40,24 @@ export const display = localFont({
 });
 
 /**
+ * Instrument-panel display face for the `/atlas` version. Inter Tight has the
+ * tighter apertures and higher x-height of a technical readout while staying
+ * legible at 10px uppercase, which that version leans on heavily.
+ */
+export const displayAtlas = localFont({
+  src: [
+    { path: "../fonts/inter-latin-400-normal.woff2", weight: "400", style: "normal" },
+    { path: "../fonts/inter-latin-500-normal.woff2", weight: "500", style: "normal" },
+    { path: "../fonts/inter-latin-600-normal.woff2", weight: "600", style: "normal" },
+  ],
+  variable: "--font-display-atlas",
+  display: "swap",
+  fallback: ["ui-sans-serif", "system-ui", "Arial", "sans-serif"],
+  adjustFontFallback: false,
+  preload: false,
+});
+
+/**
  * Cinematic display face for the `/baykar` version. Barlow is a grotesque with
  * a slightly condensed set width — it carries uppercase micro-labels and very
  * large numerals without the editorial warmth of Plus Jakarta Sans.
@@ -74,3 +92,6 @@ export const fontVariables = `${inter.variable} ${display.variable} ${mono.varia
 
 /** Cinematic version: `/baykar` and its sub-routes. */
 export const cinematicFontVariables = `${inter.variable} ${displayCinematic.variable} ${mono.variable}`;
+
+/** Instrumented version: `/atlas` and its sub-routes. */
+export const atlasFontVariables = `${inter.variable} ${displayAtlas.variable} ${mono.variable}`;

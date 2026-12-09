@@ -9,39 +9,120 @@ CRM API can be attached in Phase 2 **without touching a single UI component**.
 
 ---
 
-## Two versions
+## Three versions
 
-The repository ships **two presentations of the same content**, as sibling route groups:
+The repository ships **three presentations of the same content**, as sibling route groups:
 
 | Version | Routes | Look |
 | --- | --- | --- |
-| **Editorial** (primary) | \`/\` and all primary routes | Daylight paper canvas, hairline rules, Plus Jakarta Sans + Inter |
-| **Cinematic** (alternate) | \`/baykar/**\` | Near-black canvas, Barlow, uppercase micro-labels, oversized numerals, full-bleed photography |
+| **Editorial** (primary) | `/` and all primary routes | Daylight paper canvas, hairline rules, Plus Jakarta Sans + Inter |
+| **Cinematic** (alternate) | `/baykar/**` | Near-black canvas, Barlow, uppercase micro-labels, oversized numerals, full-bleed photography |
+| **Atlas** (alternate) | `/atlas/**` | Instrumented dark, cyan accents, engineering grids, SVG diagrams, scroll-driven reveals, and a 13-step drone customiser |
 
-Both read from the same \`src/lib/cmsClient.ts\` getters and the same \`src/data/**\`, so content,
-pricing, courses and compliance copy stay identical across them. Switching a version means
-changing layout, tokens and section composition — never the data.
+All three read from the same `src/lib/cmsClient.ts` getters and the same `src/data/**`, so
+content, pricing, courses and compliance copy stay identical across them. Switching a version
+means changing layout, tokens and section composition — never the data.
 
 ### How the split works
 
-\`\`\`text
+```text
 src/app/
 ├── (editorial)/          route group → supplies the root <html>/<body> for the primary site
 │   ├── layout.tsx        fonts, metadata, Navbar/Footer, JSON-LD
-│   ├── globals.css       design tokens + utilities shared by BOTH versions
+│   ├── globals.css       design tokens + utilities shared by ALL versions
 │   └── page.tsx · services/ · products/ · …
-└── (cinematic)/          route group → supplies its own root <html>/<body>
-    ├── layout.tsx        imports ../\(editorial\)/globals.css, applies .theme-cinematic
-    └── baykar/           page.tsx · platforms/ · capabilities/ · academy/ · …
-\`\`\`
+├── (cinematic)/          route group → supplies its own root <html>/<body>
+│   ├── layout.tsx        imports ../(editorial)/globals.css, applies .theme-cinematic
+│   └── baykar/           page.tsx · platforms/ · capabilities/ · academy/ · …
+└── (atlas)/              route group → own root layout, applies .theme-atlas
+    └── atlas/            page.tsx · platforms/ · customizer/ · capabilities/ · …
+```
 
-* One stylesheet serves both. The cinematic subtree re-points the same token names inside a
-  scoped \`.theme-cinematic\` block (near-black surfaces, bone-white ink, larger display scale),
-  so \`bg-paper\`, \`text-ink\`, \`border-border\` mean the right thing in each version.
+* One stylesheet serves all three. Each alternate subtree re-points the same token names inside a
+  scoped block (`.theme-cinematic`, `.theme-atlas`), so `bg-paper`, `text-ink`, `border-border`
+  mean the right thing in each version. Dark values never touch the editorial `@theme`.
 * Each group declares its own root layout, which is why they are route groups rather than
   nested segments — nesting would render both shells at once.
-* The navbar in each version carries a small **Cinematic** / **Editorial** switch.
-* \`/baykar\` is marked \`robots: noindex\`; it is an alternate presentation, not a competing page.
+* The navbar in each version carries switches to the other two.
+* `/baykar` and `/atlas` are marked `robots: noindex`; they are alternate presentations, not
+  competing pages.
+
+---
+
+## Atlas version — drone customiser and motion
+
+`/atlas` adds two things the other versions do not have.
+
+### 1. A drone customiser (`/atlas/customizer`)
+
+A thirteen-step configuration form. The user's original list is respected with two
+consolidations, both stated here because they change the brief:
+
+| # | Step | Note |
+| --- | --- | --- |
+| 1 | Flight range | 5 → 60 km link radius |
+| 2 | Load capacity | 0.5 → 40 kg usable payload |
+| 3 | Batteries | chemistry, count, hot-swap dock, hybrid extender |
+| 4 | Communications | ISRC, 5.8 GHz, LTE, AES-256 mesh, SATCOM |
+| 5 | Controllers | ground station **and** autopilot choice |
+| 6 | Rotor type | material and profile (folding, low-noise, ducted, coaxial) |
+| 7 | Number of rotors | quad → octo coaxial, gated by the airframe |
+| 8 | Camera & sensors | multi-select, with conflict rules |
+| 9 | Attachments | cargo, tether, lights, case, cradle, swappable bay |
+| 10 | Custom features | *merges "Custom Features" + "Other Features"* |
+| 11 | Certifications | CAAB, BTRC, MoD, ISO, export file, operator block |
+| 12 | Additional parts | spares pool and AMC |
+| 13 | Airframe & review | *added:* the class the estimate is computed against |
+
+Every option carries a price delta, a mass delta and an added lead time. The estimator in
+`src/data/customizer.ts` computes, live:
+
+* all-up mass against the airframe's MTOW, with the ceiling shown as a meter;
+* endurance, degraded by the fraction of MTOW actually carried;
+* link range as the smaller of the airframe's link and the comms option chosen;
+* cost band (±8% / +18%), lead time, and **blockers** for builds that cannot be certified
+  (payload above the class ceiling, unqualified rotor count, conflicting sensors).
+
+Errors are caught before submission, not in a quotation: a blocker disables the send button.
+Submissions post `inquiryType: "hardware_rfq"` with the whole configuration in a new optional
+`droneBuild` object on the shared inquiry contract (`inquirySchema` + `InquirySubmission`), so
+the editorial and cinematic forms are untouched. Static builds fall back to the same local
+receipt the other versions use (`UFV-YYDDD-XXX`).
+
+### 2. Motion and diagrams
+
+| Piece | Where | Notes |
+| --- | --- | --- |
+| `Reveal` / `Reveal stagger` / `Reveal path` | `src/components/atlas/motion/Motion.tsx` | `IntersectionObserver`, armed only after hydration; static HTML stays readable |
+| `Parallax` | same | rAF-throttled scroll listener writing a CSS variable |
+| `CountUp` | same | animates numerals once visible; renders the final value under reduced motion |
+| `ScrollProgress` | layout | hairline read-position bar |
+| `AirframePlan`, `RangeRadar`, `MassEnvelope`, `FlightPath`, `ClearanceRings`, `RadialMeter`, `ProcessSpine`, `SectorBars` | `src/components/atlas/viz/Diagrams.tsx` | inline SVG, theme-token coloured, `role="img"` + `<title>` |
+
+Utilities live in the shared stylesheet: `rise`, `wipe`, `stagger`, `grid-field`,
+`grid-field-fine`, `bracket`, `sweep`, `pulse-dot`, `path-draw`, `meter-fill`, `parallax`, `lift`.
+All of it is disabled under `prefers-reduced-motion: reduce`, and no animation is required to
+understand a page.
+
+### Atlas routes
+
+`/atlas` · `/atlas/platforms` · `/atlas/platforms/[slug]` · `/atlas/customizer` ·
+`/atlas/capabilities` · `/atlas/academy` · `/atlas/partners` · `/atlas/compliance` ·
+`/atlas/about` · `/atlas/contact`
+
+### Verifying a version
+
+```bash
+npm run typecheck                 # tsc --noEmit
+npm run build                     # every content route prerendered
+
+# the deployed shape: static export under /ufvsystems
+NEXT_PUBLIC_BASE_PATH=/ufvsystems node scripts/export-static.mjs
+```
+
+Audits run in a headless browser against the dev server (`:3000`) or the exported tree:
+contrast ratios computed from rendered colours, one `h1` per page, no heading-level jumps,
+alt text on every image, and horizontal overflow at 390 px.
 
 ---
 
@@ -140,7 +221,17 @@ src/
 │   │   ├── layout.tsx             Baykar-style shell, applies .theme-cinematic
 │   │   └── baykar/                page.tsx · platforms/[slug] · capabilities · academy
 │   │                              partners · compliance · about · contact
+│   ├── (atlas)/                   Atlas version — its own root layout + theme
+│   │   ├── layout.tsx             Instrumented shell, applies .theme-atlas
+│   │   └── atlas/                 page.tsx · platforms/[slug] · customizer · capabilities
+│   │                              academy · partners · compliance · about · contact
 ├── components/
+│   ├── atlas/                     Atlas version only:
+│   │   ├── configurator/          DroneCustomizer — 13 steps, live estimator
+│   │   ├── motion/                Reveal, Parallax, CountUp, ScrollProgress, MotionProvider
+│   │   ├── viz/                   8 inline-SVG diagrams (plan, radar, envelope, path…)
+│   │   ├── layout/                AtlasNav, AtlasFooter
+│   │   └── ui/                    AtlasPageHeader, AtlasSectionHead
 │   ├── baykar/                    Cinematic version only (ui, layout, sections)
 │   ├── layout/                    Navbar, NavDropdown, MobileMenu, Footer
 │   ├── sections/                  Hero, StatBand, FourPillars, PlatformShowcase,
@@ -155,6 +246,7 @@ src/
 ├── data/                          PHASE 1 DATA LAYER — mirrors CMS collections
 │   ├── siteConfig.ts  services.ts  products.ts  industries.ts
 │   ├── academyMro.ts  partnersRoadmap.ts  home.ts
+│   ├── customizer.ts              Atlas: airframes, 13 steps, estimateBuild()
 ├── types/cms.ts                   Strict interfaces = the future CMS schema
 ├── lib/
 │   ├── cmsClient.ts               Async getters — the only content boundary

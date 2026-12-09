@@ -104,13 +104,23 @@ export function BaykarNav({
             </nav>
 
             <div className="flex items-center gap-3">
-              <Link
-                href="/"
-                className="hidden font-display text-[9.5px] tracking-[0.2em] text-white/45 uppercase transition-colors hover:text-white lg:inline-flex"
-                title="Switch to the editorial version"
-              >
-                Editorial
-              </Link>
+              <span className="hidden lg:inline-flex items-center gap-2">
+                <Link
+                  href="/"
+                  className="font-display text-[9.5px] tracking-[0.2em] text-white/45 uppercase transition-colors hover:text-white"
+                  title="Switch to the editorial version"
+                >
+                  Editorial
+                </Link>
+                <span className="text-white/45" aria-hidden="true">·</span>
+                <Link
+                  href="/atlas"
+                  className="font-display text-[9.5px] tracking-[0.2em] text-white/45 uppercase transition-colors hover:text-white"
+                  title="Switch to the Atlas version: drone customiser and diagrams"
+                >
+                  Atlas
+                </Link>
+              </span>
               <Link
                 href="/baykar/contact"
                 className="hidden h-9 items-center gap-2 bg-white px-4 font-display text-[10.5px] font-medium tracking-[0.16em] text-[#0a0b0d] uppercase transition-colors hover:bg-[#d7dbe1] sm:inline-flex"

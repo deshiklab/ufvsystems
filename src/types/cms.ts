@@ -495,6 +495,13 @@ export interface InquirySubmission {
   hectares?: string;
   partnershipTrack?: string;
   consent: boolean;
+  /** Configured drone build, when the inquiry originates from the customiser. */
+  droneBuild?: {
+    configurationId: string;
+    summary: string;
+    options?: Record<string, string[]>;
+    estimate?: { low: number; high: number; leadWeeks: string };
+  };
   /** UTM + referrer captured client-side for attribution in Phase 2. */
   source?: string;
 }

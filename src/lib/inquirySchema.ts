@@ -43,6 +43,25 @@ export const inquirySchema = z.object({
   clearanceReference: z.string().trim().max(80).optional(),
   hectares: z.string().trim().max(40).optional(),
   partnershipTrack: z.string().trim().max(80).optional(),
+  /**
+   * Configured drone build from the customiser (version three). Kept as one
+   * optional object so the existing inquiry contract is untouched: a
+   * configuration is an attachment to an RFQ, not a new required field.
+   */
+  droneBuild: z
+    .object({
+      configurationId: z.string().trim().max(40),
+      summary: z.string().trim().max(400),
+      options: z.record(z.string(), z.array(z.string().trim().max(80)).max(12)).optional(),
+      estimate: z
+        .object({
+          low: z.number().nonnegative(),
+          high: z.number().nonnegative(),
+          leadWeeks: z.string().trim().max(40),
+        })
+        .optional(),
+    })
+    .optional(),
   consent: z.literal(true, {
     errorMap: () => ({ message: "Please accept the data-handling notice to continue" }),
   }),
