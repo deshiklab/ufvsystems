@@ -31,7 +31,43 @@ npm run dev        # http://localhost:3000
 npm run build      # production build (all content routes prerendered)
 npm start          # serve the production build
 npm run typecheck  # tsc --noEmit
+npm run build:static  # static export to out/ (see Deployment)
 ```
+
+---
+
+## Deployment
+
+### Live preview (GitHub Pages)
+
+`.github/workflows/deploy-preview.yml` builds the site as a static export and publishes it to
+GitHub Pages on every push to `main` or any `arena/**` branch. It also uploads the built site
+as a `static-site` artifact on every run, so the exact deployable output can be downloaded from
+the run page even before Pages is on.
+
+The workflow needs GitHub Pages enabled once for the repository:
+
+1. **Settings → Pages → Build and deployment → Source: GitHub Actions**, then save.
+2. Re-run the latest *Deploy preview to GitHub Pages* workflow (or push a commit).
+3. The live URL is printed in the run summary under **✅ Preview deployed**:
+   `https://<owner>.github.io/<repo>/`.
+
+Project sites are served from `/<repo>/`, so the workflow sets
+`NEXT_PUBLIC_BASE_PATH=/${{ github.event.repository.name }}`. `next.config.ts` applies it as
+`basePath` + `assetPrefix`. Leave it unset for a custom domain or a user/org site, or to build
+locally (`npm run build:static`).
+
+### Node host (Vercel, Docker, VPS)
+
+```bash
+npm run build && npm start
+```
+
+This mode keeps `next/image` optimisation and the `POST /api/inquiries` route handler.
+In the static export the API route is stashed by `scripts/export-static.mjs` and the form
+falls back to client-side validation with the same routing/SLA receipt; point
+`NEXT_PUBLIC_INQUIRY_ENDPOINT` at a hosted form endpoint or CRM webhook to collect real
+submissions from the static build.
 
 ---
 
@@ -139,8 +175,10 @@ are visible, and the mobile drawer traps Escape and restores focus.
   `next/image` sizing. In development they are served directly (`unoptimized`) so the dev
   server never proxies third-party assets; production keeps AVIF/WebP optimisation.
   Replace `src/data/**` `image.url` values with CMS media URLs in Phase 2.
-- **Inquiries** are validated and logged server-side with a generated reference. No data
-  leaves the deployment; `dispatchToCrm()` is the single Phase 2 integration point.
+- **Inquiries** are validated with the shared Zod schema and answered with the same routing
+  and SLA receipt in both deployment modes: server-side via `POST /api/inquiries` (logged with
+  a generated `UFV-YYDDD-XXX` reference, `dispatchToCrm()` is the single Phase 2 integration
+  point) or, on the static export, client-side against `NEXT_PUBLIC_INQUIRY_ENDPOINT`.
 - **Document links** (`/documents/*.pdf`) are placeholders for the CMS media library.
 - **Content** is 100% production copy — no Lorem Ipsum. Specifications, academy curricula,
   AMC service levels, compliance obligations and pricing bands are structured as typed data

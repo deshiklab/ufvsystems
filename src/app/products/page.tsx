@@ -25,7 +25,7 @@ export default async function ProductsPage() {
     <>
       <PageHeader
         eyebrow="Aircraft, payloads & kits"
-        title="Eight platforms, one component supply chain, three ways to take delivery."
+        title="Nine platforms, one component supply chain, three ways to take delivery."
         description="Every aircraft here is in service or in qualified production. Each is available as a flight-tested complete unit, a semi-knocked-down kit or a component-level kit, and every one can be re-configured against a specific operational requirement."
         crumbs={[{ label: "Platforms" }]}
         aside={
