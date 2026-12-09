@@ -188,6 +188,15 @@ export default async function CinematicPlatformPage({
                 Request quote
                 <ArrowUpRight className="size-3" strokeWidth={2} aria-hidden="true" />
               </Link>
+              {/* Most buyers arrive at a platform page and immediately ask for a
+                  variant of it. The configurator answers that without a thread. */}
+              <Link
+                href="/baykar/configure"
+                className="mt-3 flex h-11 items-center justify-center gap-2 border border-border-strong font-display text-[10.5px] font-medium tracking-[0.16em] text-ink uppercase transition-colors hover:border-white/40"
+              >
+                Configure a variant
+                <ArrowUpRight className="size-3" strokeWidth={2} aria-hidden="true" />
+              </Link>
             </div>
           </aside>
         </div>
