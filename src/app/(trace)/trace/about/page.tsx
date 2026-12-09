@@ -51,9 +51,9 @@ export default async function TraceAboutPage() {
                 <p>
                   {config.shortName} closes that gap: airframes designed around monsoon conditions,
                   avionics sealed to IP67 as standard rather than as an option, and the CAAB, BTRC
-                  and MoD paperwork handled by the same team that builds the aircraft. The{" "}
-                  {config.headquarters} facility performs design, assembly, flight test, training and
-                  maintenance under one roof.
+                  and MoD paperwork handled by the same team that builds the aircraft. The Gazipur
+                  facility performs design, assembly, flight test, training and maintenance under
+                  one roof.
                 </p>
                 <p>
                   The company operates to eleven objects set out in its memorandum — from research

@@ -172,7 +172,8 @@ export default async function TraceHomePage() {
                   <dl className="divide-y divide-border">
                     {[
                       ["Company", config.legalName],
-                      ["Facility", config.headquarters],
+                      ["Head office", config.headquarters],
+                      ["Facility", "Gazipur, 18,000 ft²"],
                       ["Founded", String(config.foundedYear)],
                       ["Supply model", "CBU · SKD · CKD · OEM"],
                       ["Clearance", "CAAB · BTRC · MoD · BEPZA"],
