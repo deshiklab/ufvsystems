@@ -1,7 +1,9 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ShieldCheck } from "lucide-react";
 import { SectionHeader } from "@/components/baykar/ui/SectionHeader";
 import { CtaLink } from "@/components/baykar/ui/Button";
+import { cinematicBackdrops } from "@/data/media";
 import type { ComplianceAuthority, RoadmapPhase } from "@/types/cms";
 
 /** Regulatory strip — hairline cells, one authority each. */
@@ -92,21 +94,48 @@ export function RoadmapBand({ phases }: { phases: RoadmapPhase[] }) {
 }
 
 /** Closing call to action: one field, one instruction, two exits. */
+/**
+ * A closing frame for the home page: the two-aircraft dusk shot, but cropped to
+ * the aircraft rather than the sky above them, because a band this short only
+ * sees the middle of the image.
+ */
+const HOME_CLOSING = { url: cinematicBackdrops.partners.url, alt: "" };
+
 export function ClosingPlate({
   title,
   description,
   primary,
   secondary,
+  image = HOME_CLOSING,
 }: {
   title: string;
   description: string;
   primary: { label: string; href: string };
   secondary: { label: string; href: string };
+  /** Backdrop frame; each page closes on imagery of its own. */
+  image?: { url: string; alt: string };
 }) {
   return (
-    <section className="relative overflow-hidden border-t border-border bg-paper">
+    <section className="relative isolate overflow-hidden border-t border-border bg-paper">
+      {/* The last frame of the page: aircraft on the apron, the thing the copy
+          is asking about, still legible under the scrim. */}
+      <Image
+        src={image.url}
+        alt=""
+        fill
+        sizes="100vw"
+        className="absolute inset-0 -z-20 object-cover object-[center_78%] brightness-[1.9] contrast-[1.1] saturate-[1.1]"
+      />
       <div
-        className="pointer-events-none absolute inset-0"
+        className="absolute inset-0 -z-10"
+        style={{
+          background:
+            "linear-gradient(to right, rgb(10 11 13 / 0.92) 0%, rgb(10 11 13 / 0.74) 42%, rgb(10 11 13 / 0.52) 100%)",
+        }}
+        aria-hidden="true"
+      />
+      <div
+        className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
             "radial-gradient(90% 120% at 80% 120%, rgb(0 87 255 / 0.16) 0%, rgb(10 11 13 / 0) 60%)",
