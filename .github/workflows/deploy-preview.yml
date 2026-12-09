@@ -49,6 +49,15 @@ jobs:
           NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
         run: node scripts/export-static.mjs
 
+      # Always keep the built site downloadable, even if Pages is not enabled
+      # for this repository yet.
+      - name: Upload build artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: static-site
+          path: out
+          retention-days: 7
+
       - name: Configure Pages
         uses: actions/configure-pages@v5
         with:
