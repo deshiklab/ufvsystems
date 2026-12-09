@@ -58,13 +58,23 @@ export function AircraftRail({ platforms }: { platforms: DronePlatform[] }) {
           width={platform.image.width}
           height={platform.image.height}
           sizes="100vw"
-          className="absolute inset-0 size-full object-cover"
+          className="absolute inset-0 size-full object-cover brightness-[0.68] saturate-[0.85]"
         />
+        {/* The studio apron shots are lit for a pale catalogue page. This rail is
+            the one place they sit edge to edge on the dark canvas, so they are
+            graded down here rather than in the shared asset. */}
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(to right, rgb(10 11 13 / 0.92) 0%, rgb(10 11 13 / 0.72) 34%, rgb(10 11 13 / 0.18) 62%, rgb(10 11 13 / 0.55) 100%)",
+              "linear-gradient(to right, rgb(10 11 13 / 0.94) 0%, rgb(10 11 13 / 0.78) 34%, rgb(10 11 13 / 0.34) 62%, rgb(10 11 13 / 0.66) 100%)",
+          }}
+          aria-hidden="true"
+        />
+        <div
+          className="absolute inset-x-0 bottom-0 h-1/3"
+          style={{
+            background: "linear-gradient(to top, rgb(10 11 13 / 0.85) 0%, rgb(10 11 13 / 0) 100%)",
           }}
           aria-hidden="true"
         />

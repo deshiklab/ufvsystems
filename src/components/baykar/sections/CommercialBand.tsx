@@ -1,6 +1,8 @@
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { SectionHeader } from "@/components/baykar/ui/SectionHeader";
+import { fieldMedia } from "@/data/media";
 import type { ProcurementModel } from "@/types/cms";
 
 /**
@@ -13,7 +15,24 @@ export function CommercialBand({ models }: { models: ProcurementModel[] }) {
   const rows = models.filter((m) => ["CBU", "SKD", "CKD"].includes(m.code));
 
   return (
-    <section className="border-t border-border bg-surface py-16 lg:py-24">
+    <section className="relative isolate overflow-hidden border-t border-border bg-surface py-16 lg:py-24">
+      {/* Delivery is the one band on this page with a physical setting, so the
+          photograph is literal: airframes lined up, waiting to be taken. */}
+      <Image
+        src={fieldMedia.r4Field.url}
+        alt=""
+        fill
+        sizes="100vw"
+        className="absolute inset-0 -z-20 object-cover object-bottom brightness-[0.8] saturate-[0.9]"
+      />
+      <div
+        className="absolute inset-0 -z-10"
+        style={{
+          background:
+            "linear-gradient(to bottom, rgb(17 19 23 / 0.97) 0%, rgb(17 19 23 / 0.93) 26%, rgb(17 19 23 / 0.74) 62%, rgb(17 19 23 / 0.86) 100%)",
+        }}
+        aria-hidden="true"
+      />
       <div className="shell">
         <SectionHeader
           label="How to take delivery"
