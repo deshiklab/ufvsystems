@@ -173,7 +173,7 @@ export default async function AtlasAcademyPage() {
           <AtlasSectionHead
             eyebrow="Facilities"
             title="Where the training happens."
-            lead="Four spaces on one campus, each with the equipment list published rather than described."
+            lead="Three spaces on one campus, each with the equipment list published rather than described."
           />
           <div className="mt-9 grid gap-4 lg:grid-cols-2">
             {trainingFacilities.map((facility, i) => (

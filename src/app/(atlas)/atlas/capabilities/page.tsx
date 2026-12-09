@@ -20,11 +20,10 @@ export const metadata: Metadata = {
 };
 
 const DIVISION_INDEX = [
-  { code: "ENG", label: "Airframe & structures", metric: 92, caption: "in-house tooling" },
-  { code: "AVN", label: "Autonomy & avionics", metric: 78, caption: "flight-test hours/wk" },
-  { code: "PRD", label: "Serial production", metric: 64, caption: "line utilisation" },
-  { code: "FLD", label: "Field operations", metric: 86, caption: "on-time sorties" },
-  { code: "SUS", label: "Training & MRO", metric: 97, caption: "return to service" },
+  { code: "MFG", label: "Engineering & manufacturing", metric: 92, caption: "in-house tooling" },
+  { code: "DAS", label: "Field operations & DaaS", metric: 86, caption: "on-time sorties" },
+  { code: "SW", label: "Autonomy & UTM software", metric: 78, caption: "flight-test hours/wk" },
+  { code: "SUS", label: "Academy & MRO", metric: 97, caption: "return to service" },
 ];
 
 export default async function AtlasCapabilitiesPage() {
@@ -37,14 +36,14 @@ export default async function AtlasCapabilitiesPage() {
         breadcrumb={[{ label: "Atlas", href: "/atlas" }, { label: "Capabilities" }]}
         title={
           <>
-            Five divisions.
+            Four divisions.
             <br />
             <span className="text-cobalt-ink">One programme.</span>
           </>
         }
         lead="An airframe is not a product until it can be designed, certified, built, flown and sustained by the same organisation. Each division below owns a stage of that chain, and every stage is auditable."
         metrics={[
-          { label: "Divisions", value: "5" },
+          { label: "Divisions", value: "4" },
           { label: "Memorandum objects", value: "11" },
           { label: "Facility", value: "18,000 ft²" },
           { label: "Export licences", value: "41 markets" },
@@ -76,7 +75,7 @@ export default async function AtlasCapabilitiesPage() {
             lead="Live operating figures from the Gazipur facility. These are the numbers division leads are measured on, not marketing claims."
           />
 
-          <div className="mt-10 grid gap-px border border-border bg-border lg:grid-cols-5">
+          <div className="mt-10 grid gap-px border border-border bg-border sm:grid-cols-2 lg:grid-cols-4">
             {DIVISION_INDEX.map((division, i) => (
               <Reveal key={division.code} delay={i * 60}>
                 <div className="flex h-full flex-col items-center bg-paper px-4 py-6">

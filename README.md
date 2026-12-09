@@ -9,17 +9,18 @@ CRM API can be attached in Phase 2 **without touching a single UI component**.
 
 ---
 
-## Three versions
+## Four versions
 
-The repository ships **three presentations of the same content**, as sibling route groups:
+The repository ships **four presentations of the same content**, as sibling route groups:
 
-| Version | Routes | Look |
-| --- | --- | --- |
-| **Editorial** (primary) | `/` and all primary routes | Daylight paper canvas, hairline rules, Plus Jakarta Sans + Inter |
-| **Cinematic** (alternate) | `/baykar/**` | Near-black canvas, Barlow, uppercase micro-labels, oversized numerals, full-bleed photography |
-| **Atlas** (alternate) | `/atlas/**` | Instrumented dark, cyan accents, engineering grids, SVG diagrams, scroll-driven reveals, and a 13-step drone customiser |
+| Version | Routes | Look | Theme |
+| --- | --- | --- | --- |
+| **Editorial** (primary) | `/` and all primary routes | Daylight paper canvas, hairline rules, Plus Jakarta Sans + Inter | light |
+| **Cinematic** (alternate) | `/baykar/**` | Near-black canvas, Barlow, uppercase micro-labels, oversized numerals, full-bleed photography | dark |
+| **Atlas** (alternate) | `/atlas/**` | Instrumented dark, cyan accents, engineering grids, SVG diagrams, scroll-driven reveals, and a 13-step drone customiser | dark |
+| **Trace** (alternate) | `/trace/**` | Daylight blueprint: cool paper, navy ink, copper annotations, dimensioned drawings and specification schedules | light |
 
-All three read from the same `src/lib/cmsClient.ts` getters and the same `src/data/**`, so
+All four read from the same `src/lib/cmsClient.ts` getters and the same `src/data/**`, so
 content, pricing, courses and compliance copy stay identical across them. Switching a version
 means changing layout, tokens and section composition — never the data.
 
@@ -34,18 +35,21 @@ src/app/
 ├── (cinematic)/          route group → supplies its own root <html>/<body>
 │   ├── layout.tsx        imports ../(editorial)/globals.css, applies .theme-cinematic
 │   └── baykar/           page.tsx · platforms/ · capabilities/ · academy/ · …
-└── (atlas)/              route group → own root layout, applies .theme-atlas
-    └── atlas/            page.tsx · platforms/ · customizer/ · capabilities/ · …
+├── (atlas)/              route group → own root layout, applies .theme-atlas
+│   └── atlas/            page.tsx · platforms/ · customizer/ · capabilities/ · …
+└── (trace)/              route group → own root layout, applies .theme-trace
+    └── trace/            page.tsx · platforms/ · capabilities/ · academy/ · …
 ```
 
-* One stylesheet serves all three. Each alternate subtree re-points the same token names inside a
-  scoped block (`.theme-cinematic`, `.theme-atlas`), so `bg-paper`, `text-ink`, `border-border`
-  mean the right thing in each version. Dark values never touch the editorial `@theme`.
+* One stylesheet serves all four. Each alternate subtree re-points the same token names inside a
+  scoped block (`.theme-cinematic`, `.theme-atlas`, `.theme-trace`), so `bg-paper`, `text-ink`,
+  `border-border` mean the right thing in each version. Neither the dark nor the blueprint values
+  touch the editorial `@theme`.
 * Each group declares its own root layout, which is why they are route groups rather than
   nested segments — nesting would render both shells at once.
-* The navbar in each version carries switches to the other two.
-* `/baykar` and `/atlas` are marked `robots: noindex`; they are alternate presentations, not
-  competing pages.
+* The navbar in each version carries switches to the other three.
+* `/baykar`, `/atlas` and `/trace` are marked `robots: noindex`; they are alternate
+  presentations, not competing pages.
 
 ---
 
@@ -123,6 +127,27 @@ NEXT_PUBLIC_BASE_PATH=/ufvsystems node scripts/export-static.mjs
 Audits run in a headless browser against the dev server (`:3000`) or the exported tree:
 contrast ratios computed from rendered colours, one `h1` per page, no heading-level jumps,
 alt text on every image, and horizontal overflow at 390 px.
+
+---
+
+## Trace version — the daylight drawing set
+
+`/trace` is the second light version, and deliberately a different *kind* of light from the
+editorial one. Where editorial is a magazine, Trace is a drawing set: ruled title blocks, sheet
+references, dimension lines, and specification **schedules** (tables) instead of feature cards.
+
+| Piece | Notes |
+| --- | --- |
+| Theme | `.theme-trace` — paper `#f4f6f9`, ink `#0d1626`, copper accent `#c2410c`; Barlow display face (already vendored for the cinematic version, so no extra font payload) |
+| Utilities | `grid-paper`, `grid-paper-fine` (ink lines on light stock), `dim` (dimension line with end ticks), `annotation` |
+| Diagrams | `src/components/trace/viz/Schematics.tsx` — `AirframeDrawing` (orthographic plan with construction grid and dimension lines), `RadiusPlan`, `MassDistribution`, `DimensionSchedule`, `StepSchematic`, `BarSchedule`, `SpecSchedule` |
+| Motion | Reuses the Atlas primitives (`Reveal`, `Parallax`, `CountUp`, `ScrollProgress`) — presentation-neutral, still fully disabled under `prefers-reduced-motion` |
+| Data tables | Course schedule, authority register, control register and roadmap are real `<table>` elements with `<caption>` and `<th scope>`, scrollable inside their own container so the page never overflows at 390 px |
+
+### Trace routes
+
+`/trace` · `/trace/platforms` · `/trace/platforms/[slug]` · `/trace/capabilities` ·
+`/trace/academy` · `/trace/partners` · `/trace/compliance` · `/trace/about` · `/trace/contact`
 
 ---
 
@@ -229,9 +254,14 @@ src/
 │   ├── atlas/                     Atlas version only:
 │   │   ├── configurator/          DroneCustomizer — 13 steps, live estimator
 │   │   ├── motion/                Reveal, Parallax, CountUp, ScrollProgress, MotionProvider
+│   │   │                          (shared with Trace)
 │   │   ├── viz/                   8 inline-SVG diagrams (plan, radar, envelope, path…)
 │   │   ├── layout/                AtlasNav, AtlasFooter
 │   │   └── ui/                    AtlasPageHeader, AtlasSectionHead
+│   ├── trace/                     Trace version only:
+│   │   ├── viz/                   Schematics — 7 drawing-set figures on light stock
+│   │   ├── layout/                TraceNav, TraceFooter (title block)
+│   │   └── ui/                    TracePageHeader, TraceSectionHead
 │   ├── baykar/                    Cinematic version only (ui, layout, sections)
 │   ├── layout/                    Navbar, NavDropdown, MobileMenu, Footer
 │   ├── sections/                  Hero, StatBand, FourPillars, PlatformShowcase,

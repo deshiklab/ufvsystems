@@ -120,6 +120,14 @@ export function BaykarNav({
                 >
                   Atlas
                 </Link>
+                <span className="text-white/45" aria-hidden="true">·</span>
+                <Link
+                  href="/trace"
+                  className="font-display text-[9.5px] tracking-[0.2em] text-white/45 uppercase transition-colors hover:text-white"
+                  title="Switch to the Trace version: daylight drawing set"
+                >
+                  Trace
+                </Link>
               </span>
               <Link
                 href="/baykar/contact"

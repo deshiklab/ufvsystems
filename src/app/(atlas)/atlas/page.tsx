@@ -268,9 +268,9 @@ export default async function AtlasHomePage() {
                 Design, certify, manufacture, sustain.
               </h2>
               <p className="mt-4 max-w-md text-[13px] leading-[1.75] text-muted">
-                Five divisions operate as one programme: airframe engineering, avionics and
-                autonomy, production, training, and maintenance. Nothing is subcontracted to a
-                party we have not audited.
+                Four divisions operate as one programme: airframe engineering and manufacturing,
+                service delivery, autonomy software, and MRO with a flight academy. Nothing is
+                subcontracted to a party we have not audited.
               </p>
             </Reveal>
 

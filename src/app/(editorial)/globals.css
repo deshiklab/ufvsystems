@@ -199,6 +199,70 @@ html:has(.theme-atlas) {
   color-scheme: dark;
 }
 
+/* ==========================================================================
+   Trace theme scope — `/trace`
+   Daylight blueprint: cool paper, navy ink, copper annotations, hairline
+   construction lines. Light like the editorial version but technical rather
+   than editorial, and warm-accented rather than cobalt.
+   ========================================================================== */
+
+.theme-trace {
+  --color-paper: #f4f6f9;
+  --color-surface: #ffffff;
+  --color-stone: #e9edf3;
+  --color-ink: #0d1626;
+  --color-muted: #46566e;
+  --color-cobalt: #c2410c;
+  --color-cobalt-ink: #9a3412;
+  --color-cobalt-deep: #7c2d12;
+  --color-cobalt-wash: #fdf0e9;
+  --color-emerald: #0f766e;
+  --color-emerald-wash: #ecfdf5;
+  --color-amber: #92400e;
+  --color-amber-wash: #fffbeb;
+  --color-border: #d7dee8;
+  --color-border-strong: #b6c2d2;
+
+  /* Barlow carries the technical uppercase labels this version leans on. */
+  --font-display: var(--font-display-cinematic), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
+
+  --text-display-xl: clamp(2.6rem, 1.5rem + 4.2vw, 4.7rem);
+  --text-display-xl--line-height: 1;
+  --text-display-xl--letter-spacing: -0.02em;
+
+  --text-display-lg: clamp(2.05rem, 1.4rem + 2.6vw, 3.2rem);
+  --text-display-lg--line-height: 1.06;
+  --text-display-lg--letter-spacing: -0.016em;
+
+  --radius-xs: 0.125rem;
+  --radius-sm: 0.25rem;
+  --shadow-lift: 0 20px 40px -30px rgb(13 22 38 / 0.35);
+
+  color-scheme: light;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+
+  h1, h2, h3, h4, h5 {
+    font-weight: 600;
+    letter-spacing: -0.014em;
+  }
+
+  ::selection {
+    background-color: #f7d5c4;
+    color: #0d1626;
+  }
+
+  :focus-visible {
+    outline-color: #c2410c;
+  }
+}
+
+html:has(.theme-trace) {
+  background-color: #f4f6f9;
+  color-scheme: light;
+}
+
 /* Paint the viewport behind the cinematic subtree (overscroll, iOS chrome) */
 html:has(.theme-cinematic) {
   background-color: #0a0b0d;
@@ -710,6 +774,47 @@ html:has(.theme-cinematic) {
     transform: translateY(-3px);
     border-color: rgb(125 211 252 / 0.45);
   }
+}
+
+/* Paper-side engineering grid: ink lines on light stock */
+@utility grid-paper {
+  background-image:
+    linear-gradient(to right, rgb(13 22 38 / 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(13 22 38 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+}
+
+@utility grid-paper-fine {
+  background-image:
+    linear-gradient(to right, rgb(13 22 38 / 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgb(13 22 38 / 0.035) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* Dimension line: a rule with end ticks, drawn with pseudo-elements */
+@utility dim {
+  position: relative;
+  height: 1px;
+  background-color: var(--color-border-strong);
+
+  &::before,
+  &::after {
+    content: "";
+    position: absolute;
+    top: -4px;
+    width: 1px;
+    height: 9px;
+    background-color: var(--color-border-strong);
+  }
+  &::before { left: 0; }
+  &::after { right: 0; }
+}
+
+/* Copper annotation tag */
+@utility annotation {
+  border: 1px solid color-mix(in oklab, var(--color-cobalt) 35%, transparent);
+  background-color: var(--color-cobalt-wash);
+  color: var(--color-cobalt-ink);
 }
 
 /* ==========================================================================

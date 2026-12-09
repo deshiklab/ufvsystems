@@ -109,6 +109,14 @@ export function AtlasNav({
               </span>
 
               <Link
+                href="/trace"
+                title="Switch to the Trace version: daylight drawing set"
+                className="hidden font-mono text-[9px] tracking-[0.14em] text-muted uppercase transition-colors hover:text-cobalt-ink xl:inline-flex"
+              >
+                Trace
+              </Link>
+
+              <Link
                 href="/atlas/customizer"
                 className="hidden items-center gap-2 bg-cobalt px-3.5 py-2 font-mono text-[9.5px] font-medium tracking-[0.14em] text-[#06080c] uppercase transition-opacity hover:opacity-90 sm:inline-flex"
               >
