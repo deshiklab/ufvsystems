@@ -51,6 +51,11 @@ jobs:
 
       - name: Configure Pages
         uses: actions/configure-pages@v5
+        with:
+          # Turns GitHub Pages on (build from Actions) the first time this runs.
+          # Needs a repository admin token; if the org blocks it, enable Pages
+          # once under Settings -> Pages -> Build and deployment -> GitHub Actions.
+          enablement: true
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
