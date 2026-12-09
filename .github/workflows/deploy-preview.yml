@@ -131,6 +131,28 @@ jobs:
         id: deployment
         uses: actions/deploy-pages@v4
 
+      - name: Verify the published site is the app build
+        env:
+          PAGE_URL: ${{ steps.deployment.outputs.page_url }}
+        run: |
+          # Guard against a branch-based Pages build republishing the Jekyll
+          # render of README.md over this deployment.
+          marker="Aircraft, autonomy and aviation services"
+          for attempt in $(seq 1 30); do
+            html=$(curl -fsSL --max-time 20 "$PAGE_URL" || true)
+            if printf '%s' "$html" | grep -qF "$marker"; then
+              echo "✅ Live site is the app build."
+              echo "Verified: $PAGE_URL" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            echo "attempt $attempt: published site is not the app build yet — retrying in 10s"
+            sleep 10
+          done
+          echo "❌ The published site is not the app build."
+          echo "A branch-based Pages deployment (Settings → Pages → Source) is overwriting this deploy."
+          echo "Set Settings → Pages → Source to \"GitHub Actions\" to stop it."
+          exit 1
+
       - name: Publish preview links
         run: |
           URL="${{ steps.deployment.outputs.page_url }}"
