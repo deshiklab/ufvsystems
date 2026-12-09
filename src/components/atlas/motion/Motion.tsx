@@ -198,20 +198,37 @@ export function CountUp({
   const reduced = usePrefersReducedMotion();
 
   useEffect(() => {
-    // With reduced motion (or before motion is enabled) the final value must be
-    // what is rendered — never a partially counted number.
+    // Only values that are unambiguously a single leading number are animated.
+    // "04" (a zero-padded code), "CBU · SKD · CKD" (a label) and "18,000 ft²"
+    // (a unit inside the string) must render verbatim — an animation that
+    // re-formats them would change the meaning of the figure.
+    const match = value.match(/^(\d{1,3}(?:,\d{3})+|\d+)(%?)$/);
+    if (!match) {
+      setDisplay(value);
+      return;
+    }
+    const [, digits, suffix] = match;
+    const target = Number(digits.replace(/,/g, ""));
+    // Keep codes like "04" as codes.
+    if (digits.length > 1 && digits.startsWith("0")) {
+      setDisplay(value);
+      return;
+    }
+    if (!Number.isFinite(target) || target === 0) {
+      setDisplay(value);
+      return;
+    }
+
+    const node = ref.current;
+    if (!node) return;
+
+    // Reduced motion (or no motion yet) shows the final value immediately.
     if (reduced) {
       setDisplay(value);
       return;
     }
-    const node = ref.current;
-    if (!node) return;
 
-    const match = value.match(/^([^\d]*)([\d,.]+)(.*)$/);
-    if (!match) return;
-    const [, prefix, digits, suffix] = match;
-    const target = Number(digits.replace(/,/g, ""));
-    if (!Number.isFinite(target)) return;
+    setDisplay(`0${suffix}`);
 
     let frame = 0;
     let started = false;
@@ -222,7 +239,7 @@ export function CountUp({
         const t = Math.min(1, (now - start) / duration);
         const eased = 1 - Math.pow(1 - t, 3);
         const current = Math.round(target * eased);
-        setDisplay(`${prefix}${current.toLocaleString("en-GB")}${suffix}`);
+        setDisplay(`${current.toLocaleString("en-GB")}${suffix}`);
         if (t < 1) frame = requestAnimationFrame(step);
       };
       frame = requestAnimationFrame(step);
