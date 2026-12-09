@@ -231,12 +231,23 @@ export function CountUp({
       return;
     }
 
-    setDisplay(`0${suffix}`);
+    // A figure already on screen when the page opens is read, not watched:
+    // animating it from zero would flash a wrong number at anyone who loads the
+    // page, screenshots it or crawls it. Below-the-fold figures keep their real
+    // value until they are scrolled to — a placeholder zero that waits for a
+    // scroll is a published lie for every reader that never scrolls, and for
+    // every crawler.
+    const rect = node.getBoundingClientRect();
+    if (rect.top < window.innerHeight && rect.bottom > 0) {
+      setDisplay(value);
+      return;
+    }
 
     let frame = 0;
     let started = false;
 
     const run = () => {
+      setDisplay(`0${suffix}`);
       const start = performance.now();
       const step = (now: number) => {
         // A rAF timestamp can predate the performance.now() read above, which
