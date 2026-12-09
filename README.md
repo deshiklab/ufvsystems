@@ -52,6 +52,16 @@ The workflow needs GitHub Pages enabled once for the repository:
 3. The live URL is printed in the run summary under **✅ Preview deployed**:
    `https://<owner>.github.io/<repo>/`.
 
+> **Important — set the Pages source to "GitHub Actions".**
+> If *Settings → Pages → Source* is left on *Deploy from a branch*, GitHub also runs its own
+> `pages-build-deployment` job on every push. That job runs Jekyll over the branch and
+> publishes the rendered `README.md` at `/`, finishing ~35 s after this workflow deploys — so
+> the site intermittently shows documentation instead of the app.
+>
+> The workflow defends itself: the deploy job waits for any in-flight branch deploy to finish,
+> then fetches the published URL and fails loudly if it is not the app build. But the clean fix
+> is the setting. Switching to *GitHub Actions* also removes the duplicate job entirely.
+
 Project sites are served from `/<repo>/`, so the workflow sets
 `NEXT_PUBLIC_BASE_PATH=/${{ github.event.repository.name }}`. `next.config.ts` applies it as
 `basePath` + `assetPrefix`. Leave it unset for a custom domain or a user/org site, or to build
