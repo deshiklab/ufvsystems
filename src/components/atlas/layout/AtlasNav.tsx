@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Menu, X, ArrowUpRight, SlidersHorizontal } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { LogoMark } from "@/components/ui/Logo";
+import { LogoImage } from "@/components/ui/Logo";
 
 /**
  * Atlas chrome.
@@ -60,14 +60,9 @@ export function AtlasNav({
         <div className="shell">
           <div className="flex h-[68px] items-center justify-between gap-6">
             <Link href="/atlas" className="group flex items-center gap-2.5" aria-label="UFV Systems — Atlas edition">
-              <LogoMark tone="inverse" className="size-7 rounded-none" />
-              <span className="flex flex-col leading-none">
-                <span className="font-display text-[13.5px] font-semibold tracking-[0.2em] text-white uppercase">
-                  UFV Systems
-                </span>
-                <span className="mt-0.5 font-mono text-[8px] tracking-[0.3em] text-cobalt-ink uppercase">
-                  Atlas · Systems
-                </span>
+              <LogoImage tone="on-dark" priority className="w-[142px]" />
+              <span className="mt-1 font-mono text-[8px] tracking-[0.3em] text-cobalt-ink uppercase">
+                Atlas · Systems
               </span>
             </Link>
 

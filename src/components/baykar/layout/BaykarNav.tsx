@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { createPortal } from "react-dom";
 import { cn } from "@/lib/utils";
-import { LogoMark } from "@/components/ui/Logo";
+import { LogoImage } from "@/components/ui/Logo";
 
 /**
  * Cinematic top bar.
@@ -70,17 +70,9 @@ export function BaykarNav({
               className="group flex items-center gap-2.5"
               aria-label="UFV Systems — cinematic version home"
             >
-              <span className="grid size-7 place-items-center border border-white/25">
-                <LogoMark tone="inverse" className="size-5 rounded-none bg-transparent text-white" />
-              </span>
-              <span className="flex flex-col leading-none">
-                <span className="font-display text-[15px] font-600 tracking-[0.22em] text-white uppercase">
-                  UFV Systems
-                </span>
-                <span className="mt-1 font-display text-[8.5px] font-500 tracking-[0.34em] text-white/55 uppercase">
-                  Aerospace &amp; Robotics
-                </span>
-              </span>
+              {/* The supplied lock-up carries the wordmark and the descriptor
+                  line, so the hand-set type is gone rather than duplicated. */}
+              <LogoImage tone="on-dark" priority />
             </Link>
 
             <nav aria-label="Primary" className="hidden lg:block">
@@ -104,31 +96,6 @@ export function BaykarNav({
             </nav>
 
             <div className="flex items-center gap-3">
-              <span className="hidden items-center gap-2 xl:inline-flex">
-                <Link
-                  href="/"
-                  className="font-display text-[9.5px] tracking-[0.2em] text-white/45 uppercase transition-colors hover:text-white"
-                  title="Switch to the editorial version"
-                >
-                  Editorial
-                </Link>
-                <span className="text-white/45" aria-hidden="true">·</span>
-                <Link
-                  href="/atlas"
-                  className="font-display text-[9.5px] tracking-[0.2em] text-white/45 uppercase transition-colors hover:text-white"
-                  title="Switch to the Atlas version: drone customiser and diagrams"
-                >
-                  Atlas
-                </Link>
-                <span className="text-white/45" aria-hidden="true">·</span>
-                <Link
-                  href="/trace"
-                  className="font-display text-[9.5px] tracking-[0.2em] text-white/45 uppercase transition-colors hover:text-white"
-                  title="Switch to the Trace version: daylight drawing set"
-                >
-                  Trace
-                </Link>
-              </span>
               {/* Primary action on this version is the configurator, not a mail
                   link: a buyer who already knows what they need can specify it
                   here and get a build sheet, rather than starting a thread. */}

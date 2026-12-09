@@ -1,9 +1,55 @@
+import Image from "next/image";
 import Link from "next/link";
 import { cn } from "@/lib/utils";
+import { mediaUrl } from "@/data/media";
 
 /**
- * UFV Systems mark: an abstracted delta-wing section in a squared field.
- * Drawn rather than rasterised so it stays crisp at every density.
+ * UFV Systems identity.
+ *
+ * The mark is the company's own artwork (`public/brand/`), supplied as two
+ * renders: a navy wordmark for light surfaces and a white one for dark. The
+ * file is chosen by the surface it sits on, not by the edition, so the same
+ * component is correct in the editorial chrome, the cinematic chrome and both
+ * of the dark editions' footers.
+ *
+ * Both renders are transparent PNGs at 523 px wide, so the intrinsic size is
+ * declared once here and every placement scales from it.
+ */
+export type LogoTone = "on-light" | "on-dark";
+
+const ART: Record<LogoTone, { src: string; width: number; height: number }> = {
+  "on-light": { src: "/brand/ufv-logo-on-light.png", width: 523, height: 139 },
+  "on-dark": { src: "/brand/ufv-logo-on-dark.png", width: 523, height: 140 },
+};
+
+/** The full lock-up: propeller mark, wordmark and descriptor line. */
+export function LogoImage({
+  tone = "on-light",
+  className,
+  priority = false,
+}: {
+  tone?: LogoTone;
+  className?: string;
+  priority?: boolean;
+}) {
+  const art = ART[tone];
+  return (
+    <Image
+      src={mediaUrl(art.src)}
+      alt="UFV Systems — Unmanned Flying Vehicle"
+      width={art.width}
+      height={art.height}
+      priority={priority}
+      sizes="(min-width: 1024px) 190px, 150px"
+      className={cn("h-auto w-[146px] lg:w-[172px]", className)}
+    />
+  );
+}
+
+/**
+ * Legacy square mark, kept for placements that render the symbol alone.
+ * Draws the delta-wing section rather than cropping the lock-up, which would
+ * cut the propeller blades at small sizes.
  */
 export function LogoMark({
   className,
@@ -35,42 +81,31 @@ export function LogoMark({
   );
 }
 
+/** Wordmark link used by the editorial nav and footer. */
 export function Logo({
-  tone = "ink",
+  tone = "on-light",
   className,
-  showSubtext = true,
+  priority = false,
+  showSubtext = false,
 }: {
-  tone?: "ink" | "inverse";
+  tone?: LogoTone;
   className?: string;
+  priority?: boolean;
+  /** Accepted for call-site compatibility: the lock-up already carries the line. */
   showSubtext?: boolean;
 }) {
+  void showSubtext;
   return (
     <Link
       href="/"
-      className={cn("group flex items-center gap-2.5", className)}
+      className={cn("group inline-flex items-center", className)}
       aria-label="UFV Systems — home"
     >
-      <LogoMark tone={tone} className="transition-transform duration-300 group-hover:-translate-y-px" />
-      <span className="flex flex-col">
-        <span
-          className={cn(
-            "font-display text-[16.5px] leading-none font-extrabold tracking-[-0.02em]",
-            tone === "inverse" ? "text-white" : "text-ink",
-          )}
-        >
-          UFV Systems
-        </span>
-        {showSubtext && (
-          <span
-            className={cn(
-              "mt-1 font-mono text-[9.5px] leading-none font-medium tracking-[0.14em] uppercase",
-              tone === "inverse" ? "text-white/70" : "text-muted/90",
-            )}
-          >
-            Aerospace &amp; Robotics
-          </span>
-        )}
-      </span>
+      <LogoImage
+        tone={tone}
+        priority={priority}
+        className="transition-transform duration-300 group-hover:-translate-y-px"
+      />
     </Link>
   );
 }

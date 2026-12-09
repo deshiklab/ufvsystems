@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogoMark } from "@/components/ui/Logo";
+import { LogoImage } from "@/components/ui/Logo";
 import type { SiteConfig } from "@/types/cms";
 
 /** Closing block: version index, link matrix, and a machine-readable baseline. */
@@ -47,10 +47,7 @@ export function AtlasFooter({ config }: { config: SiteConfig }) {
         <div className="grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <div className="flex items-center gap-2.5">
-              <LogoMark tone="inverse" className="size-7 rounded-none" />
-              <span className="font-display text-[13px] font-semibold tracking-[0.2em] text-white uppercase">
-                UFV Systems
-              </span>
+              <LogoImage tone="on-dark" className="w-[152px]" />
             </div>
             <p className="mt-5 max-w-xs text-[12.5px] leading-[1.7] text-muted">
               {config.positioningStatement}

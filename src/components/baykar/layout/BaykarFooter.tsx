@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { LogoMark } from "@/components/ui/Logo";
+import { LogoImage } from "@/components/ui/Logo";
 import { cinematicBackdrops } from "@/data/media";
 import type { SiteConfig } from "@/types/cms";
 
@@ -68,13 +67,8 @@ export function BaykarFooter({ config }: { config: SiteConfig }) {
       <div className="shell py-14 lg:py-20">
         <div className="grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-5">
-            <Link href="/baykar" className="group inline-flex items-center gap-3">
-              <span className="grid size-9 place-items-center border border-white/25">
-                <LogoMark tone="inverse" className="size-6 rounded-none bg-transparent text-white" />
-              </span>
-              <span className="font-display text-[17px] font-600 tracking-[0.22em] text-white uppercase">
-                UFV Systems
-              </span>
+            <Link href="/baykar" className="group inline-flex items-center" aria-label="UFV Systems — cinematic edition home">
+              <LogoImage tone="on-dark" className="w-[168px] lg:w-[188px]" />
             </Link>
             <p className="mt-6 max-w-sm text-[14px] leading-[1.7] text-muted">
               {config.positioningStatement}
@@ -102,16 +96,6 @@ export function BaykarFooter({ config }: { config: SiteConfig }) {
             </div>
           ))}
 
-          <div className="lg:col-span-1">
-            <p className="micro border-t border-border pt-4 text-[10px]">Version</p>
-            <Link
-              href="/"
-              className="mt-4 inline-flex items-center gap-1.5 font-display text-[11px] tracking-[0.12em] text-muted uppercase transition-colors hover:text-ink"
-            >
-              Editorial
-              <ArrowUpRight className="size-3" strokeWidth={2} aria-hidden="true" />
-            </Link>
-          </div>
         </div>
 
         <div className="mt-14 flex flex-col gap-3 border-t border-border pt-6 sm:flex-row sm:items-center sm:justify-between">

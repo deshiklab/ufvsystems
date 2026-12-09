@@ -42,7 +42,7 @@ export async function Navbar() {
       {/* Primary navigation */}
       <div className="border-b border-border bg-paper/92 backdrop-blur-md supports-[backdrop-filter]:bg-paper/80">
         <div className="shell flex h-16 items-center justify-between gap-4 lg:h-[70px]">
-          <Logo />
+          <Logo priority />
 
           <nav aria-label="Primary" className="hidden items-center gap-0.5 lg:flex">
             {config.primaryNav.map((group) =>

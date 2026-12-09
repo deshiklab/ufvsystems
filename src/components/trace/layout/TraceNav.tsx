@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
 import { Menu, X, ArrowUpRight, FileText } from "lucide-react";
 import { cn } from "@/lib/utils";
-import { LogoMark } from "@/components/ui/Logo";
+import { LogoImage } from "@/components/ui/Logo";
 
 /**
  * Trace chrome — a title block, not a hero bar.
@@ -59,14 +59,9 @@ export function TraceNav({ nav }: { nav: { label: string; href: string }[] }) {
         <div className="shell">
           <div className="flex h-[62px] items-center justify-between gap-6">
             <Link href="/trace" className="group flex items-center gap-2.5" aria-label="UFV Systems — Trace edition">
-              <LogoMark tone="ink" className="size-7 rounded-none" />
-              <span className="flex flex-col leading-none">
-                <span className="font-display text-[13px] font-semibold tracking-[0.18em] text-ink uppercase">
-                  UFV Systems
-                </span>
-                <span className="mt-0.5 font-mono text-[7.5px] tracking-[0.28em] text-cobalt-ink uppercase">
-                  Trace · Drawing Set
-                </span>
+              <LogoImage tone="on-light" priority className="w-[134px]" />
+              <span className="mt-1 font-mono text-[7.5px] tracking-[0.28em] text-cobalt-ink uppercase">
+                Trace · Drawing Set
               </span>
             </Link>
 

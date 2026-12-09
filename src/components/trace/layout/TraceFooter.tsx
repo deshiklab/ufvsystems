@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { LogoMark } from "@/components/ui/Logo";
+import { LogoImage } from "@/components/ui/Logo";
 import type { SiteConfig } from "@/types/cms";
 
 /**
@@ -49,10 +49,7 @@ export function TraceFooter({ config }: { config: SiteConfig }) {
         <div className="grid gap-10 py-11 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="flex items-center gap-2.5">
-              <LogoMark tone="ink" className="size-7 rounded-none" />
-              <span className="font-display text-[12.5px] font-semibold tracking-[0.18em] text-ink uppercase">
-                UFV Systems
-              </span>
+              <LogoImage tone="on-light" className="w-[146px]" />
             </div>
             <p className="mt-4 max-w-sm text-[12px] leading-[1.7] text-muted">
               {config.positioningStatement}
