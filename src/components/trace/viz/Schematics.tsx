@@ -22,15 +22,17 @@ const COPPER = "#c2410c";
 export function AirframeDrawing({
   rotors = 4,
   className,
-  label = "Orthographic drawing of the airframe in plan view with motor positions and dimension lines",
+  label = "UFV airframe orthographic plan drawing with motor positions and dimension lines",
 }: {
   rotors?: number;
   className?: string;
   label?: string;
 }) {
+  // Rotors sit on the diagonals (X-frame), which is how a quadcopter is actually
+  // laid out and which keeps the vertical band clear for the span dimension.
   const positions = Array.from({ length: rotors }, (_, i) => {
-    const angle = (i / rotors) * Math.PI * 2 - Math.PI / 2;
-    return { x: 160 + Math.cos(angle) * 100, y: 150 + Math.sin(angle) * 100, i };
+    const angle = (i / rotors) * Math.PI * 2 - Math.PI / 4;
+    return { x: 160 + Math.cos(angle) * 96, y: 150 + Math.sin(angle) * 96, i };
   });
 
   const span = rotors > 4 ? "2.08 M" : "1.24 M";
@@ -39,7 +41,6 @@ export function AirframeDrawing({
     <svg viewBox="0 0 320 300" className={cn("size-full", className)} role="img" aria-label={label}>
       <title>{label}</title>
 
-      {/* Construction grid */}
       <defs>
         <pattern id="traceGrid" width="20" height="20" patternUnits="userSpaceOnUse">
           <path d="M20 0 H0 V20" fill="none" stroke={RULE} strokeWidth="0.4" />
@@ -57,56 +58,68 @@ export function AirframeDrawing({
         <line key={`a${p.i}`} x1="160" y1="150" x2={p.x} y2={p.y} stroke={INK} strokeWidth="1.1" />
       ))}
 
-      {/* Rotor discs, solid outline */}
+      {/* Rotor discs */}
       {positions.map((p) => (
         <g key={`r${p.i}`}>
-          <circle cx={p.x} cy={p.y} r="27" fill="none" stroke={INK} strokeWidth="1" opacity="0.55" />
+          <circle cx={p.x} cy={p.y} r="26" fill="none" stroke={INK} strokeWidth="1" opacity="0.55" />
           <circle cx={p.x} cy={p.y} r="3" fill={COPPER} />
         </g>
       ))}
 
-      {/* Body */}
+      {/* Body and payload bay */}
       <rect x="142" y="120" width="36" height="60" rx="9" fill="#fff" stroke={INK} strokeWidth="1.4" />
       <rect x="150" y="132" width="20" height="28" rx="3" fill="none" stroke={INK} strokeWidth="0.8" opacity="0.6" />
       <circle cx="160" cy="150" r="4" fill="none" stroke={COPPER} strokeWidth="1.2" />
 
-      {/* Horizontal dimension line with witness lines */}
+      {/* Horizontal span dimension, with witness lines off the rotor centres */}
       <g stroke={RULE} strokeWidth="0.6">
-        <line x1="60" y1="262" x2="60" y2="252" />
-        <line x1="260" y1="262" x2="260" y2="252" />
-        <line x1="60" y1="258" x2="260" y2="258" />
+        <line x1={positions[3] ? 160 - 96 : 60} y1="258" x2={positions[3] ? 160 - 96 : 60} y2="230" />
+        <line x1={positions[1] ? 160 + 96 : 260} y1="258" x2={positions[1] ? 160 + 96 : 260} y2="230" />
+        <line x1={positions[3] ? 160 - 96 : 60} y1="258" x2={positions[1] ? 160 + 96 : 260} y2="258" />
       </g>
       <g fill={RULE}>
-        <path d="M60 258 l6 -2.5 v5 z" />
-        <path d="M260 258 l-6 -2.5 v5 z" />
+        <path d="M64 258 l6 -2.5 v5 z" />
+        <path d="M256 258 l-6 -2.5 v5 z" />
       </g>
 
-      {/* Vertical dimension */}
+      {/* Fuselage dimension on the right. A dimension line without a figure is
+          an unfinished drawing, so it carries its own value. */}
       <g stroke={RULE} strokeWidth="0.6">
-        <line x1="296" y1="110" x2="286" y2="110" />
-        <line x1="296" y1="190" x2="286" y2="190" />
-        <line x1="291" y1="110" x2="291" y2="190" />
+        <line x1="299" y1="120" x2="288" y2="120" />
+        <line x1="299" y1="180" x2="288" y2="180" />
+        <line x1="294" y1="120" x2="294" y2="180" />
       </g>
+      <text
+        x="306"
+        y="176"
+        transform="rotate(-90 306 176)"
+        textAnchor="middle"
+        fontFamily="var(--font-mono, monospace)"
+        fontSize="7.5"
+        fill={RULE}
+        letterSpacing="0.6"
+      >
+        1.84 M
+      </text>
 
-      {/* Annotations */}
       <g fontFamily="var(--font-mono, monospace)" fontSize="10" fill={INK} letterSpacing="0.8">
         <text x="160" y="276" textAnchor="middle">{span}</text>
         <text x="160" y="290" textAnchor="middle" fill={RULE} fontSize="8.5">ROTOR SPAN</text>
       </g>
       <g fontFamily="var(--font-mono, monospace)" fontSize="9" fill={RULE} letterSpacing="0.9">
         <text x="14" y="24">PLAN</text>
-        <text x="14" y="242">SCALE 1:20</text>
+        <text x="160" y="24" textAnchor="middle">SCALE 1:20</text>
         <text x="306" y="24" textAnchor="end">REV C</text>
       </g>
 
-      {/* Copper leader callout */}
+      {/* Copper leader callout to the payload bay */}
       <g stroke={COPPER} strokeWidth="0.7" fill="none">
-        <line x1="168" y1="146" x2="232" y2="112" />
-        <circle cx="168" cy="146" r="1.6" fill={COPPER} stroke="none" />
+        <line x1="168" y1="148" x2="234" y2="120" />
+        <circle cx="168" cy="148" r="1.6" fill={COPPER} stroke="none" />
       </g>
       <text
-        x="236"
-        y="110"
+        x="238"
+        y="118"
         fontFamily="var(--font-mono, monospace)"
         fontSize="9"
         fill={COPPER}
@@ -117,10 +130,6 @@ export function AirframeDrawing({
     </svg>
   );
 }
-
-/* -------------------------------------------------------------------------- */
-/*  Coverage / radius plan                                                    */
-/* -------------------------------------------------------------------------- */
 
 export function RadiusPlan({
   radiusKm,
@@ -300,7 +309,7 @@ export function StepSchematic({
   className?: string;
 }) {
   return (
-    <ol className={cn("relative", className)}>
+    <ol className={cn("relative list-none", className)}>
       <span className="absolute top-3 bottom-3 left-[13px] w-px bg-border-strong" aria-hidden="true" />
       {steps.map((step, i) => (
         <li key={step.title} className="relative flex gap-4 pb-6 last:pb-0">

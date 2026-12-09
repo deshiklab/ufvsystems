@@ -23,9 +23,9 @@ export const metadata = {
 const SHEETS = [
   { ref: "T-01", label: "Platforms", detail: "9 airframes, full schedules", href: "/trace/platforms" },
   { ref: "T-02", label: "Capabilities", detail: "4 divisions, 11 objects", href: "/trace/capabilities" },
-  { ref: "T-03", label: "Academy & MRO", detail: "8 courses, 3 tiers", href: "/trace/academy" },
-  { ref: "T-04", label: "Partners", detail: "4 tracks, governance", href: "/trace/partners" },
-  { ref: "T-05", label: "Compliance", detail: "6 authorities, 8 controls", href: "/trace/compliance" },
+  { ref: "T-03", label: "Academy & MRO", detail: "6 courses, 3 tiers", href: "/trace/academy" },
+  { ref: "T-04", label: "Partners", detail: "3 tracks, governance", href: "/trace/partners" },
+  { ref: "T-05", label: "Compliance", detail: "6 authorities, 6 controls", href: "/trace/compliance" },
   { ref: "T-06", label: "About", detail: "Facility, memorandum", href: "/trace/about" },
 ];
 
@@ -59,6 +59,9 @@ export default async function TraceHomePage() {
                 <p className="font-mono text-[9px] tracking-[0.24em] text-cobalt-ink uppercase">
                   Unmanned aircraft · design to clearance
                 </p>
+                <p className="mt-1.5 font-mono text-[8px] tracking-[0.16em] text-muted uppercase">
+                  {config.tagline}
+                </p>
               </Reveal>
 
               <Reveal delay={60}>
@@ -70,10 +73,10 @@ export default async function TraceHomePage() {
               </Reveal>
 
               <Reveal delay={120}>
-                <p className="mt-5 max-w-lg text-[13.5px] leading-[1.75] text-muted">
-                  {config.tagline} This edition is the drawing set: dimensioned airframes,
-                  specification schedules you can quote line by line, procurement routes and the
-                  clearance chain that lets the aircraft fly — nothing rounded up for a brochure.
+                <p className="mt-2.5 max-w-lg text-[13.5px] leading-[1.75] text-muted">
+                  This edition is the drawing set: dimensioned airframes, specification schedules
+                  you can quote line by line, procurement routes and the clearance chain that lets
+                  the aircraft fly — nothing rounded up for a brochure.
                 </p>
               </Reveal>
 
@@ -489,6 +492,40 @@ export default async function TraceHomePage() {
                 Start at gate one
                 <ArrowRight className="size-3.5" strokeWidth={2.2} aria-hidden="true" />
               </Link>
+            </Reveal>
+
+            {/* Gate schedule: what each stage produces, so no gate is a conversation
+                without a document on the other side of it. */}
+            <Reveal delay={130}>
+              <div className="mt-6 border border-border bg-surface">
+                <div className="grid grid-cols-[0.34fr_1fr_0.86fr] gap-2 border-b border-border px-3 py-1.5 font-mono text-[7px] tracking-[0.12em] text-muted uppercase">
+                  <span>Gate</span>
+                  <span>Issues</span>
+                  <span>Held by</span>
+                </div>
+                <div className="divide-y divide-border/60">
+                  {[
+                    { g: "01", issues: "Requirement sheet", by: "Customer + sales" },
+                    { g: "02", issues: "Sizing note", by: "Airframe engineer" },
+                    { g: "03", issues: "Route + cost sheet", by: "Procurement" },
+                    { g: "04", issues: "Clearance file", by: "Compliance" },
+                    { g: "05", issues: "Acceptance record", by: "Flight test" },
+                  ].map((row) => (
+                    <div
+                      key={row.g}
+                      className="grid grid-cols-[0.34fr_1fr_0.86fr] items-baseline gap-2 px-3 py-[7px] text-[10px]"
+                    >
+                      <span className="font-mono text-[8px] text-cobalt-ink">{row.g}</span>
+                      <span className="text-ink">{row.issues}</span>
+                      <span className="text-[9.5px] leading-[1.4] text-muted">{row.by}</span>
+                    </div>
+                  ))}
+                </div>
+                <p className="border-t border-border px-3 py-2 text-[9.5px] leading-[1.5] text-muted">
+                  No gate advances on a verbal approval; each one closes with the document named
+                  beside it.
+                </p>
+              </div>
             </Reveal>
           </div>
 

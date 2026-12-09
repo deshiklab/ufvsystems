@@ -129,6 +129,22 @@ export default async function TraceAboutPage() {
                 </div>
               </Reveal>
             ))}
+            {/* The objects number eleven, which leaves one cell in a 3-up grid.
+                Rather than a grey hole, that cell carries the filing reference. */}
+            <div className="flex h-full flex-col justify-between bg-cobalt-wash px-3.5 py-3">
+              <span className="font-mono text-[8.5px] tracking-[0.16em] text-cobalt-ink">
+                C6
+              </span>
+              <div>
+                <p className="mt-1.5 font-display text-[10.5px] leading-[1.3] font-medium tracking-[0.01em] text-ink">
+                  Filing reference
+                </p>
+                <p className="mt-1 text-[10px] leading-[1.5] text-muted">
+                  Objects 01–11 as filed with the Registrar of Joint Stock Companies; amended
+                  objects are published with the next annual return.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>

@@ -456,7 +456,7 @@ export function ProcessSpine({
   className?: string;
 }) {
   return (
-    <ol className={cn("relative", className)}>
+    <ol className={cn("relative list-none", className)}>
       <span
         className="absolute top-2 bottom-2 left-[11px] w-px bg-border"
         aria-hidden="true"

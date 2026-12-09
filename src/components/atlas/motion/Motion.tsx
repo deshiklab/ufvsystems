@@ -194,6 +194,9 @@ export function CountUp({
   className?: string;
 }) {
   const ref = useRef<HTMLSpanElement | null>(null);
+  // Server-rendered markup must carry the final figure, not a placeholder: a
+  // static export or a no-JS read must never show "0%" where the source says
+  // "100%". The counter resets to zero only once it is running on the client.
   const [display, setDisplay] = useState(value);
   const reduced = usePrefersReducedMotion();
 

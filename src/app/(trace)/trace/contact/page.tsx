@@ -125,7 +125,7 @@ export default async function TraceContactPage() {
                 </p>
                 <p className="mt-1.5 text-[10.5px] leading-[1.6] text-muted">
                   Ministries, defence and development programmes should select{" "}
-                  <span className="text-ink">Government &amp; institutional</span> in the form so the
+                  <span className="text-ink">Government tender</span> in the form so the
                   inquiry carries clearance references from the start.
                 </p>
               </div>

@@ -15,7 +15,7 @@ import { StepSchematic } from "@/components/trace/viz/Schematics";
 export const metadata: Metadata = {
   title: "Partners",
   description:
-    "Four partnership tracks with published process, commercial terms and governance — OEM/ODM manufacturing, institutional JV, research collaboration and export licensing.",
+    "Three partnership tracks with published process, commercial terms and governance — OEM/ODM manufacturing, institutional joint venture, and an export and investor route.",
 };
 
 export default async function TracePartnersPage() {
@@ -29,7 +29,7 @@ export default async function TracePartnersPage() {
         breadcrumb={[{ label: "Trace", href: "/trace" }, { label: "Partners" }]}
         title={
           <>
-            Four tracks.
+            Three tracks.
             <br />
             One process, written down.
           </>
@@ -163,6 +163,22 @@ export default async function TracePartnersPage() {
                 </div>
               </Reveal>
             ))}
+            {/* Five highlights leave one cell in a 3-up grid; it carries the
+                diligence note instead of empty stock. */}
+            <div className="flex h-full flex-col justify-between bg-cobalt-wash px-4 py-3.5">
+              <p className="font-mono text-[7.5px] tracking-[0.14em] text-cobalt-ink uppercase">
+                Diligence
+              </p>
+              <div>
+                <h3 className="mt-1.5 font-display text-[12px] font-medium tracking-[0.01em] text-ink">
+                  Every relationship is documentable
+                </h3>
+                <p className="mt-1.5 text-[10.5px] leading-[1.55] text-muted">
+                  Agreements, scopes and audit trails are shared under NDA on request; nothing in
+                  this register rests on a verbal arrangement.
+                </p>
+              </div>
+            </div>
           </div>
         </div>
       </section>
