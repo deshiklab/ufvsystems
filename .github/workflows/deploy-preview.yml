@@ -1,0 +1,95 @@
+name: Deploy preview to GitHub Pages
+
+# Builds the static export and publishes it to GitHub Pages, so every push to a
+# working branch produces a shareable, always-on preview URL.
+#
+# The URL is written to the run summary and to a `preview-url` deployment, so it
+# is visible on the Actions run page and under the repo's Deployments.
+
+on:
+  push:
+    branches:
+      - main
+      - "arena/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build static export
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: Build
+        env:
+          # GitHub Pages project sites live under /<repo>/, so assets and links
+          # need that prefix. A custom domain or user site sets this to "".
+          NEXT_PUBLIC_BASE_PATH: /${{ github.event.repository.name }}
+        run: node scripts/export-static.mjs
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: out
+
+  deploy:
+    name: Deploy to Pages
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      page_url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy
+        id: deployment
+        uses: actions/deploy-pages@v4
+
+      - name: Publish preview link
+        run: |
+          URL="${{ steps.deployment.outputs.page_url }}"
+          {
+            echo "### ✅ Preview deployed"
+            echo ""
+            echo "**Live preview:** <$URL>"
+            echo ""
+            echo "| Route | Link |"
+            echo "| --- | --- |"
+            echo "| Home | <${URL}> |"
+            echo "| Platforms | <${URL}products/> |"
+            echo "| Services | <${URL}services/> |"
+            echo "| Academy & MRO | <${URL}academy-mro/> |"
+            echo "| Partners | <${URL}partners/> |"
+            echo "| Compliance | <${URL}compliance/> |"
+            echo "| About | <${URL}about/> |"
+            echo "| Contact | <${URL}contact/> |"
+            echo ""
+            echo "_Branch: \`${{ github.ref_name }}\` · Commit: \`${{ github.sha }}\`_"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "Preview URL: $URL"

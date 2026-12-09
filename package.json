@@ -2,13 +2,14 @@
   "name": "ufv-systems",
   "version": "1.0.0",
   "private": true,
-  "description": "UFV Systems — Phase 1 production frontend for Bangladesh's UAV R&D, manufacturing, DaaS, AI/UTM and MRO enterprise.",
+  "description": "UFV Systems \u2014 Phase 1 production frontend for Bangladesh's UAV R&D, manufacturing, DaaS, AI/UTM and MRO enterprise.",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "build:static": "node scripts/export-static.mjs"
   },
   "dependencies": {
     "@hookform/resolvers": "^5.0.1",

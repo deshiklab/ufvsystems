@@ -3,6 +3,8 @@ import { getPlatformSlugs } from "@/lib/cmsClient";
 
 const BASE_URL = "https://ufvsystems.com";
 
+export const dynamic = "force-static";
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const slugs = await getPlatformSlugs();
 
