@@ -26,7 +26,10 @@
 
   /* Typography families — injected by next/font in layout.tsx */
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-display: var(--font-display-face), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Editorial routes set --font-display-face; cinematic routes set
+     --font-display-cinematic (see .theme-cinematic below). */
+  --font-display: var(--font-display-face), var(--font-display-cinematic), var(--font-inter),
+    ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-mono-face), ui-monospace, "SFMono-Regular", "Menlo", monospace;
 
   /* Fluid display scale — tighter than default, editorial tracking */
@@ -59,6 +62,85 @@
   /* Layout */
   --spacing-gutter: 1.5rem;
   --container-shell: 82rem;
+}
+
+/* ==========================================================================
+   Cinematic theme scope — `/baykar`
+   --------------------------------------------------------------------------
+   The editorial version at `/` keeps the daylight tokens above. This block
+   re-points the same token names for the cinematic subtree only, so both
+   versions ship from one stylesheet and one set of utilities. Declared outside
+   `@layer` so it wins over `@theme`'s `:root` values, and applied to a wrapper
+   element inside the cinematic route group.
+   ========================================================================== */
+
+.theme-cinematic {
+  /* Surfaces */
+  --color-paper: #0a0b0d;
+  --color-surface: #111317;
+  --color-stone: #191c21;
+  --color-ink: #f4f5f7;
+  --color-muted: #a6adb8;
+  --color-cobalt: #0057ff;
+  --color-cobalt-ink: #9dbcff;
+  --color-cobalt-deep: #0043c6;
+  --color-cobalt-wash: #12182a;
+  --color-emerald: #34d399;
+  --color-emerald-wash: #0e1f19;
+  --color-amber: #f0b45f;
+  --color-amber-wash: #1e1712;
+  --color-border: #262a31;
+  --color-border-strong: #3b424c;
+
+  /* Typography: swap the display face, keep body and mono shared */
+  --font-display: var(--font-display-cinematic), var(--font-inter), ui-sans-serif, system-ui,
+    sans-serif;
+
+  /* Display scale — larger and tighter than the editorial version */
+  --text-display-xl: clamp(2.6rem, 1.7rem + 4.4vw, 5rem);
+  --text-display-xl--line-height: 0.98;
+  --text-display-xl--letter-spacing: -0.045em;
+
+  --text-display-lg: clamp(2.1rem, 1.5rem + 2.9vw, 3.6rem);
+  --text-display-lg--line-height: 1.02;
+  --text-display-lg--letter-spacing: -0.04em;
+
+  --text-display-md: clamp(1.6rem, 1.3rem + 1.2vw, 2.3rem);
+  --text-display-md--line-height: 1.1;
+  --text-display-md--letter-spacing: -0.03em;
+
+  /* Hard edges, no shadows */
+  --radius-xs: 0;
+  --radius-sm: 0;
+  --shadow-lift: none;
+
+  color-scheme: dark;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5 {
+    font-weight: 600;
+    letter-spacing: -0.03em;
+  }
+
+  ::selection {
+    background-color: rgb(0 87 255 / 0.4);
+    color: #ffffff;
+  }
+
+  :focus-visible {
+    outline-color: var(--color-cobalt-ink);
+  }
+}
+
+/* Paint the viewport behind the cinematic subtree (overscroll, iOS chrome) */
+html:has(.theme-cinematic) {
+  background-color: #0a0b0d;
+  color-scheme: dark;
 }
 
 /* ==========================================================================
@@ -318,6 +400,74 @@
   scrollbar-width: thin;
   scrollbar-color: var(--color-border-strong) transparent;
   -ms-overflow-style: -ms-autohiding-scrollbar;
+}
+
+/* ==========================================================================
+   Cinematic version utilities (`/baykar`)
+   Hairline columns, oversized numerals, film-still media frames.
+   ========================================================================== */
+
+/* Uppercase micro-label, the connective tissue of the cinematic layout */
+@utility micro {
+  font-family: var(--font-display);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--color-muted);
+}
+
+/* Oversized metric numeral */
+@utility metric {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 1.6rem + 4vw, 4.6rem);
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+  color: var(--color-ink);
+}
+
+/* Media frame: image flush to the edges, caption overlaid at the foot */
+@utility media-frame {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-stone);
+}
+
+/* Link rule that draws in from the left on hover */
+@utility link-rule {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.35rem;
+
+  &::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 1px;
+    width: 100%;
+    background-color: currentColor;
+    transform: scaleX(0.18);
+    transform-origin: left;
+    transition: transform 0.45s var(--ease-out-quint);
+  }
+
+  &:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+/* Slow cinematic image drift, featured cards only */
+@utility drift {
+  transition: transform 1.2s var(--ease-out-quint);
+}
+
+.group:hover .drift {
+  transform: scale(1.06);
 }
 
 /* ==========================================================================

@@ -73,7 +73,7 @@ function FieldControl({
       <label htmlFor={id} className="mb-1.5 block text-[11.5px] font-semibold text-ink">
         {config.label}
         {config.required ? (
-          <span className="ml-0.5 text-cobalt" aria-hidden="true">
+          <span className="ml-0.5 text-cobalt-ink" aria-hidden="true">
             *
           </span>
         ) : (
@@ -278,7 +278,7 @@ export function SmartInquiryForm({
           </button>
           <Link
             href="/products"
-            className="inline-flex h-10 items-center gap-1.5 px-2 text-[12.5px] font-semibold text-cobalt hover:underline"
+            className="inline-flex h-10 items-center gap-1.5 px-2 text-[12.5px] font-semibold text-cobalt-ink hover:underline"
           >
             Browse platforms while you wait
             <ArrowRight className="size-3.5" strokeWidth={2.2} aria-hidden="true" />
@@ -295,7 +295,7 @@ export function SmartInquiryForm({
       <fieldset>
         <legend className="mb-2.5 block text-[11.5px] font-semibold text-ink">
           What do you need?
-          <span className="ml-0.5 text-cobalt" aria-hidden="true">
+          <span className="ml-0.5 text-cobalt-ink" aria-hidden="true">
             *
           </span>
         </legend>
@@ -324,7 +324,7 @@ export function SmartInquiryForm({
                   <span
                     className={cn(
                       "text-[12.5px] leading-snug font-semibold",
-                      selected ? "text-cobalt" : "text-ink",
+                      selected ? "text-cobalt-ink" : "text-ink",
                     )}
                   >
                     {option.shortLabel}

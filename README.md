@@ -9,6 +9,42 @@ CRM API can be attached in Phase 2 **without touching a single UI component**.
 
 ---
 
+## Two versions
+
+The repository ships **two presentations of the same content**, as sibling route groups:
+
+| Version | Routes | Look |
+| --- | --- | --- |
+| **Editorial** (primary) | \`/\` and all primary routes | Daylight paper canvas, hairline rules, Plus Jakarta Sans + Inter |
+| **Cinematic** (alternate) | \`/baykar/**\` | Near-black canvas, Barlow, uppercase micro-labels, oversized numerals, full-bleed photography |
+
+Both read from the same \`src/lib/cmsClient.ts\` getters and the same \`src/data/**\`, so content,
+pricing, courses and compliance copy stay identical across them. Switching a version means
+changing layout, tokens and section composition — never the data.
+
+### How the split works
+
+\`\`\`text
+src/app/
+├── (editorial)/          route group → supplies the root <html>/<body> for the primary site
+│   ├── layout.tsx        fonts, metadata, Navbar/Footer, JSON-LD
+│   ├── globals.css       design tokens + utilities shared by BOTH versions
+│   └── page.tsx · services/ · products/ · …
+└── (cinematic)/          route group → supplies its own root <html>/<body>
+    ├── layout.tsx        imports ../\(editorial\)/globals.css, applies .theme-cinematic
+    └── baykar/           page.tsx · platforms/ · capabilities/ · academy/ · …
+\`\`\`
+
+* One stylesheet serves both. The cinematic subtree re-points the same token names inside a
+  scoped \`.theme-cinematic\` block (near-black surfaces, bone-white ink, larger display scale),
+  so \`bg-paper\`, \`text-ink\`, \`border-border\` mean the right thing in each version.
+* Each group declares its own root layout, which is why they are route groups rather than
+  nested segments — nesting would render both shells at once.
+* The navbar in each version carries a small **Cinematic** / **Editorial** switch.
+* \`/baykar\` is marked \`robots: noindex\`; it is an alternate presentation, not a competing page.
+
+---
+
 ## Stack
 
 | Concern | Choice |
@@ -86,19 +122,26 @@ submissions from the static build.
 ```text
 src/
 ├── app/
-│   ├── layout.tsx                 Sticky navbar, footer, fonts, metadata, Organization JSON-LD
-│   ├── page.tsx                   Home — 9 modular sections + FAQ hand-off
-│   ├── services/page.tsx          4 pillars, procurement models, turnkey labs, object matrix
-│   ├── products/page.tsx          Filterable catalogue (category, search, supply model, sort)
-│   ├── products/[slug]/page.tsx   Platform detail: spec chart, payloads, documents, compliance
-│   ├── academy-mro/page.tsx       Course browser, AMC tiers, lab packages, facilities
-│   ├── partners/page.tsx          OEM/ODM, institutional JV, export & investor tracks, data room
-│   ├── compliance/page.tsx        CAAB / BTRC / MoD / NSDA / BEPZA / BIDA hub + controls
-│   ├── about/page.tsx             Story, roadmap, governance, leadership, careers
-│   ├── contact/page.tsx           Smart multi-intent inquiry portal
-│   ├── api/inquiries/route.ts     POST endpoint (validation + mock CRM receipt)
-│   ├── not-found.tsx, sitemap.ts, robots.ts
+│   ├── (editorial)/               Primary version — supplies the root layout
+│   │   ├── layout.tsx             Sticky navbar, footer, fonts, metadata, Organization JSON-LD
+│   │   ├── globals.css            Tokens for BOTH versions + shared utilities
+│   │   ├── page.tsx               Home — 9 modular sections + FAQ hand-off
+│   │   ├── services/page.tsx      4 pillars, procurement models, turnkey labs, object matrix
+│   │   ├── products/page.tsx      Filterable catalogue (category, search, supply model, sort)
+│   │   ├── products/[slug]/page.tsx  Detail: spec chart, payloads, documents, compliance
+│   │   ├── academy-mro/page.tsx   Course browser, AMC tiers, lab packages, facilities
+│   │   ├── partners/page.tsx      OEM/ODM, institutional JV, export & investor tracks
+│   │   ├── compliance/page.tsx    CAAB / BTRC / MoD / NSDA / BEPZA / BIDA hub
+│   │   ├── about/page.tsx         Story, roadmap, governance, leadership, careers
+│   │   ├── contact/page.tsx       Smart multi-intent inquiry portal
+│   │   ├── api/inquiries/route.ts POST endpoint (validation + mock CRM receipt)
+│   │   └── not-found.tsx, sitemap.ts, robots.ts
+│   ├── (cinematic)/               Alternate version — its own root layout + theme
+│   │   ├── layout.tsx             Baykar-style shell, applies .theme-cinematic
+│   │   └── baykar/                page.tsx · platforms/[slug] · capabilities · academy
+│   │                              partners · compliance · about · contact
 ├── components/
+│   ├── baykar/                    Cinematic version only (ui, layout, sections)
 │   ├── layout/                    Navbar, NavDropdown, MobileMenu, Footer
 │   ├── sections/                  Hero, StatBand, FourPillars, PlatformShowcase,
 │   │                              ApplicationsSection + IndustryMatrix, CommercialDoors,
@@ -170,7 +213,23 @@ Daylight editorial aerospace: warm paper canvas, crisp 1px hairlines, no dark sc
 | `--color-border` | `#E2E8F0` | Hairlines |
 
 Custom utilities (`shell`, `spec`, `eyebrow`, `card-hover`, `media-zoom`, `blueprint`,
-`reveal-item`, `tick-frame`) live in `globals.css`.
+`reveal-item`, `tick-frame`) live in `globals.css`, alongside the cinematic set
+(`micro`, `metric`, `media-frame`, `link-rule`, `drift`).
+
+The **cinematic** version re-points the same token names inside `.theme-cinematic`:
+
+| Token | Cinematic value | Use |
+| --- | --- | --- |
+| `--color-paper` | `#0A0B0D` | Canvas |
+| `--color-surface` | `#111317` | Raised panels |
+| `--color-stone` | `#191C21` | Media placeholders, hover rows |
+| `--color-ink` | `#F4F5F7` | Type |
+| `--color-muted` | `#A6ADB8` | Secondary copy |
+| `--color-border` | `#262A31` | Hairlines |
+| `--font-display` | Barlow 500/600/700 | Headlines, micro-labels, numerals |
+
+Radii collapse to 0 and shadows are removed in that scope — the language is hard-edged.
+Body copy stays Inter in both versions so paragraph metrics never shift.
 
 **Accessibility:** verified against WCAG AA with a rasterised-contrast audit across all nine
 pages — 0 failures at 4.5:1 (3:1 for large text). One `h1` per page, no heading-level skips,
