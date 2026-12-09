@@ -4,12 +4,42 @@ import { ArrowUpRight } from "lucide-react";
 import { getPlatforms, getCatalogCategories } from "@/lib/cmsClient";
 import { Reveal } from "@/components/atlas/motion/Motion";
 import { TracePageHeader } from "@/components/trace/ui/TracePageHeader";
+import { AirframeThumb } from "@/components/trace/viz/Schematics";
 
 export const metadata: Metadata = {
   title: "Platform catalogue",
   description:
     "Nine platforms with full published specification schedules: multi-rotor inspection, agricultural heavy lift, VTOL survey, rapid response, heavy logistics, payloads and a field ground station.",
 };
+
+
+/**
+ * Which plan-view glyph a platform gets. Kept beside the catalogue because it is
+ * presentation, not data: the CMS holds specifications, and these three glyphs
+ * are how the drawing set renders them in a list.
+ */
+function airframeGlyph(slug: string): "rotor" | "vtol" | "module" {
+  if (slug.includes("v15")) return "vtol";
+  if (slug.includes("s1-multispectral") || slug.includes("gcs") || slug.includes("core"))
+    return "module";
+  return "rotor";
+}
+
+/** Plain-language description used as the drawing's accessible name. */
+function airframeDescription(slug: string): string {
+  if (slug.includes("v15s")) return "fixed-wing VTOL plan view with four lift rotors and a pusher propeller";
+  if (slug.includes("v15")) return "fixed-wing VTOL plan view with four lift rotors and a pusher propeller";
+  if (slug.includes("h30")) return "six-rotor plan view with a belly cargo bay";
+  if (slug.includes("s1-multispectral")) return "five-lens multispectral sensor pod";
+  if (slug.includes("gcs")) return "sealed field console with display and control panel";
+  if (slug.includes("core")) return "component kit housing";
+  return "four-rotor plan view with a central payload bay";
+}
+
+function airframeRotors(slug: string): number {
+  if (slug.includes("h30")) return 6;
+  return 4;
+}
 
 export default async function TracePlatformsPage() {
   const [platforms, categories] = await Promise.all([getPlatforms(), getCatalogCategories()]);
@@ -65,6 +95,17 @@ export default async function TracePlatformsPage() {
                   href={`/trace/platforms/${platform.slug}`}
                   className="group flex h-full flex-col bg-surface transition-colors hover:bg-stone/50"
                 >
+                  {/* Elevation, not photography: this is the drawing set, and the
+                      silhouette is what separates a hexacopter from a VTOL at a glance. */}
+                  <div className="border-b border-border bg-stone/40 px-4 pt-3">
+                    <AirframeThumb
+                      kind={airframeGlyph(platform.slug)}
+                      rotors={airframeRotors(platform.slug)}
+                      label={`${platform.name} — ${airframeDescription(platform.slug)}`}
+                      aria-hidden
+                    />
+                  </div>
+
                   <div className="flex items-start justify-between gap-3 border-b border-border px-4 py-3">
                     <div>
                       <p className="font-mono text-[7.5px] tracking-[0.14em] text-muted uppercase">

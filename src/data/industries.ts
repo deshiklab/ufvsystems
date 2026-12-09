@@ -1,7 +1,7 @@
 import type { Industry } from "@/types/cms";
+import { airframeMedia, fieldMedia } from "@/data/media";
 
-const img = (id: string, w = 1400, h = 1000) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
+
 
 export const industries: Industry[] = [
   {
@@ -22,12 +22,7 @@ export const industries: Industry[] = [
       "Our agricultural programme runs as an operating service rather than an equipment sale. Estate managers tell us the block, the crop stage and the treatment; we handle airspace permission, chemical mix review with the estate agronomist, flight operations and the as-applied report. For estates with their own crews, the same result comes from an AG25 Pro purchase with academy training and an AMC.",
       "The analytics layer is where the economics improve further. Multispectral capture at 1.2 cm ground resolution identifies nitrogen stress, waterlogging and pest pressure block by block, which converts a blanket spray decision into a variable-rate prescription. Estates running this cycle typically cut total active ingredient by a quarter to a third across a season without yield loss.",
     ],
-    image: {
-      url: img("photo-1625246333195-78d9c38ad449"),
-      alt: "Rice terraces and farmland surveyed for precision agriculture operations",
-      width: 1400,
-      height: 1000,
-    },
+    image: { ...fieldMedia.ag25Spraying, alt: "UFV-AG25 Pro spraying a paddy field — precision agriculture in the delta" },
     metrics: [
       { label: "Coverage per aircraft-hour", value: "14 ha" },
       { label: "Chemical reduction", value: "25–35%" },
@@ -82,12 +77,7 @@ export const industries: Industry[] = [
       "A VTOL survey aircraft closes that gap. Launching from an embankment crest without a runway, the V15 covers 1,800 hectares in a single 150-minute sortie at 2.5 cm ground sampling distance, with PPK correction delivering vertical accuracy inside 2.5 cm. Repeat flights across a season produce a difference surface that quantifies erosion and accretion in cubic metres, reach by reach.",
       "Deliverables are built for the engineers and hydrologists who consume them: classified LAS point clouds, DSM and DTM rasters, contour sets at client-specified intervals, and cross-section profiles exported to the modelling software already in use. Everything carries the coordinate reference system and accuracy statement required for regulatory submission.",
     ],
-    image: {
-      url: img("photo-1470071459604-3b5ec3a7fe05"),
-      alt: "River basin and delta terrain captured for aerial survey and GIS analysis",
-      width: 1400,
-      height: 1000,
-    },
+    image: { ...fieldMedia.v15Flight, alt: "UFV-V15 Surveyor in cruise over braided river channels and paddy — survey and GIS" },
     metrics: [
       { label: "Vertical accuracy", value: "± 2.5 cm" },
       { label: "Coverage per sortie", value: "1,800 ha" },
@@ -142,12 +132,7 @@ export const industries: Industry[] = [
       "The technical challenge is not flight, it is data structure. A thermal video of 1,200 towers is not an inspection. We index every frame to an asset register — tower number, phase, fitting type, side — so a hotspot becomes a work order rather than a timestamp. AI pre-screening flags candidate defects with a confidence score, and a certified thermographer confirms or rejects each one before it reaches the client report.",
       "For solar assets the same pipeline works at module string level, identifying underperforming strings, bypass-diode failures and soiling patterns. For telecom and industrial sites we add structural close-in imaging of mounts, guying and corrosion, producing a condition grade per asset that feeds directly into maintenance planning.",
     ],
-    image: {
-      url: img("photo-1466611653911-95081537e5b7"),
-      alt: "Power generation and transmission infrastructure inspected by UFV aircraft",
-      width: 1400,
-      height: 1000,
-    },
+    image: { ...fieldMedia.m8Field, alt: "UFV-M8 Inspector holding position beside a transmission tower — energy and infrastructure inspection" },
     metrics: [
       { label: "Inspection speed", value: "6× climbing crew" },
       { label: "Thermal resolution", value: "< 40 mK NETD" },
@@ -201,12 +186,7 @@ export const industries: Industry[] = [
       "For search and rescue, the R4's thermal payload and mesh networking matter more than raw endurance. Two aircraft form a relay so a search sector behind an embankment or tree line stays covered, and the live thermal feed streams encrypted to a command post tablet rather than being reviewed after landing.",
       "For damage assessment, the deliverable is deliberately simple: a georeferenced footprint of affected structures and standing water, updated daily, that a district officer can overlay on their own administrative boundaries. Where a full GIS team is unavailable, we provide the overlay as a PDF map series alongside the raw data.",
     ],
-    image: {
-      url: img("photo-1508614589041-895b88991e3e"),
-      alt: "Public safety UAV prepared for rapid deployment in a coastal district",
-      width: 1400,
-      height: 1000,
-    },
+    image: { ...fieldMedia.r4Field, alt: "UFV-R4 Rapid Response over a flooded embankment — public safety and disaster response" },
     metrics: [
       { label: "Mobilisation after event", value: "< 24 h" },
       { label: "Search sector per hour", value: "12 km²" },
@@ -261,12 +241,7 @@ export const industries: Industry[] = [
       "Our turnkey lab package is built from the same components the Gazipur works uses in production: carbon plate and tube sets, FC-3 flight controllers, a thrust test bench, a soldering and harness station, calibrated multispectral sensors and two GCS consoles. Alongside the hardware sits a 14-module curriculum mapped to a 12-week semester, lab manuals, assessment rubrics, and a week of instructor certification.",
       "Institutions that need research output rather than coursework start with the same lab and add a sponsored research track: a defined project scope, access to our flight-test range at Bhola, and co-authorship arrangements on any published results. That track has produced work on river-bank erosion detection and low-cost multispectral calibration.",
     ],
-    image: {
-      url: img("photo-1581092918056-0c4c3acd3789"),
-      alt: "Engineering students and technicians working in a drone robotics laboratory",
-      width: 1400,
-      height: 1000,
-    },
+    image: { ...airframeMedia.core, alt: "Carbon-fibre airframe components and avionics laid out for assembly — manufacturing and academia" },
     metrics: [
       { label: "Lab installations", value: "17" },
       { label: "Curriculum modules", value: "14" },

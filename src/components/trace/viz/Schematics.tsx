@@ -369,6 +369,129 @@ export function BarSchedule({
 /*  Spec table — the version's signature pattern                              */
 /* -------------------------------------------------------------------------- */
 
+/**
+ * AirframeThumb — a small plan-view elevation for catalogue cards.
+ *
+ * Deliberately a *different* drawing from `AirframeDrawing`: no dimensions, no
+ * frame annotations, no leader callouts. At card size those labels collapse
+ * into noise, so this is the airframe alone on its construction grid — the
+ * silhouette is what identifies the aircraft in a list.
+ */
+export function AirframeThumb({
+  rotors = 4,
+  kind = "rotor",
+  className,
+  label,
+  "aria-hidden": ariaHidden,
+}: {
+  rotors?: number;
+  /** rotor = multi-rotor plan, vtol = fixed-wing plan, module = payload glyph */
+  kind?: "rotor" | "vtol" | "module";
+  className?: string;
+  label?: string;
+  /** Set when the drawing repeats a heading that already names the aircraft. */
+  "aria-hidden"?: boolean;
+}) {
+  const positions = Array.from({ length: rotors }, (_, i) => {
+    const angle = (i / rotors) * Math.PI * 2 - Math.PI / 4;
+    return { x: 140 + Math.cos(angle) * 58, y: 80 + Math.sin(angle) * 46, i };
+  });
+
+  return (
+    <svg
+      viewBox="0 0 280 160"
+      className={cn("size-full", className)}
+      role="img"
+      aria-label={label ?? "Airframe plan view"}
+      aria-hidden={ariaHidden}
+      preserveAspectRatio="xMidYMid meet"
+    >
+      <title>{label ?? "Airframe plan view"}</title>
+      <defs>
+        <pattern id="thumbGrid" width="14" height="14" patternUnits="userSpaceOnUse">
+          <path d="M14 0 H0 V14" fill="none" stroke={RULE} strokeWidth="0.35" />
+        </pattern>
+      </defs>
+      <rect x="0" y="0" width="280" height="160" fill="url(#thumbGrid)" opacity="0.5" />
+
+      {kind === "vtol" && (
+        <g>
+          {/* Lift booms under the wing, each carrying two lift rotors */}
+          {[104, 176].map((bx) => (
+            <g key={`boom${bx}`}>
+              <rect x={bx - 2.5} y={88} width="5" height="26" rx="2.5" fill="none" stroke={INK} strokeWidth="0.9" />
+              {[96, 108].map((ry) => (
+                <g key={`lr${bx}-${ry}`}>
+                  <circle cx={bx} cy={ry} r="7.5" fill="none" stroke={INK} strokeWidth="0.9" opacity="0.55" />
+                  <circle cx={bx} cy={ry} r="1.8" fill={COPPER} />
+                </g>
+              ))}
+            </g>
+          ))}
+
+          {/* Wing: tapered, with a visible chord */}
+          <path
+            d="M14 76 L112 68 L168 68 L266 76 L266 82 L168 78 L112 78 L14 82 Z"
+            fill="#fff"
+            stroke={INK}
+            strokeWidth="1.1"
+            strokeLinejoin="round"
+          />
+
+          {/* Fuselage */}
+          <path
+            d="M112 74 C112 66 124 62 140 62 C158 62 176 66 186 72 L188 88 C176 94 158 98 140 98 C124 98 112 92 112 86 Z"
+            fill="#fff"
+            stroke={INK}
+            strokeWidth="1.3"
+          />
+
+          {/* V-tail */}
+          <path d="M180 70 L214 56 L217 59 L184 74 Z" fill="none" stroke={INK} strokeWidth="1" />
+          <path d="M180 90 L214 104 L217 101 L184 86 Z" fill="none" stroke={INK} strokeWidth="1" />
+
+          {/* Pusher propeller */}
+          <line x1="216" y1="80" x2="230" y2="80" stroke={RULE} strokeWidth="1.6" />
+
+          {/* Belly sensor */}
+          <circle cx="150" cy="80" r="3.4" fill="none" stroke={COPPER} strokeWidth="1.1" />
+        </g>
+      )}
+
+      {kind === "rotor" && (
+        <g>
+          {positions.map((p) => (
+            <line key={`a${p.i}`} x1="140" y1="80" x2={p.x} y2={p.y} stroke={INK} strokeWidth="1" />
+          ))}
+          {positions.map((p) => (
+            <g key={`r${p.i}`}>
+              <circle cx={p.x} cy={p.y} r="16" fill="none" stroke={INK} strokeWidth="0.9" opacity="0.55" />
+              <circle cx={p.x} cy={p.y} r="2.2" fill={COPPER} />
+            </g>
+          ))}
+          <rect x="127" y="64" width="26" height="32" rx="6" fill="#fff" stroke={INK} strokeWidth="1.3" />
+          <rect x="133" y="72" width="14" height="16" rx="2" fill="none" stroke={INK} strokeWidth="0.7" opacity="0.6" />
+          <circle cx="140" cy="80" r="3" fill="none" stroke={COPPER} strokeWidth="1.1" />
+        </g>
+      )}
+
+      {kind === "module" && (
+        <g>
+          {/* Payload / ground-station glyph: a sealed housing with lens apertures */}
+          <rect x="86" y="54" width="108" height="52" rx="7" fill="#fff" stroke={INK} strokeWidth="1.4" />
+          <rect x="100" y="68" width="80" height="24" rx="3" fill="none" stroke={INK} strokeWidth="0.8" opacity="0.55" />
+          {[112, 127, 142, 157, 172].map((cx) => (
+            <circle key={cx} cx={cx} cy={80} r="5" fill="none" stroke={INK} strokeWidth="0.9" opacity="0.7" />
+          ))}
+          <circle cx="140" cy="62" r="3.4" fill="none" stroke={COPPER} strokeWidth="1.1" />
+          <rect x="118" y="106" width="44" height="7" rx="2" fill="none" stroke={RULE} strokeWidth="0.8" />
+          <line x1="140" y1="106" x2="140" y2="112" stroke={RULE} strokeWidth="0.8" />
+        </g>
+      )}
+    </svg>
+  );
+}
+
 export function SpecSchedule({
   title,
   rows,

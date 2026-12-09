@@ -1,4 +1,5 @@
 import type { HeroContent, StatBandItem } from "@/types/cms";
+import { fieldMedia } from "@/data/media";
 
 export const heroContent: HeroContent = {
   eyebrow: "Unmanned systems · engineered in Bangladesh",
@@ -9,10 +10,10 @@ export const heroContent: HeroContent = {
   primaryCta: { label: "Explore platforms", href: "/products" },
   secondaryCta: { label: "Book an engineering call", href: "/contact" },
   media: {
-    url: "https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=1800&h=1300&q=85",
-    alt: "Unmanned aerial vehicle in flight over agricultural terrain at first light",
-    width: 1800,
-    height: 1300,
+    // The V15 over the delta: the hero shows the actual aircraft rather than a
+    // generic stock frame, and the telemetry strip beneath it describes the same
+    // sortie the photograph was taken on.
+    ...fieldMedia.v15Flight,
     credit: "UFV Systems field operations",
   },
   telemetry: [

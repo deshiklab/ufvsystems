@@ -38,7 +38,10 @@ export function ServiceSidebar({
   }, [items]);
 
   return (
-    <nav aria-label="Divisions" className="lg:sticky lg:top-28">
+    <nav aria-label="Divisions" className="min-w-0 lg:sticky lg:top-28">
+      {/* min-w-0 above: as a grid item the nav defaults to min-width:auto, which
+          lets the mobile rail push the whole page wide instead of scrolling
+          inside itself. */}
       <p className="spec mb-3 text-muted/90">On this page</p>
       <ul className="hidden space-y-0.5 lg:block">
         {items.map((item) => {

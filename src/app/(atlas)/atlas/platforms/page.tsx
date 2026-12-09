@@ -4,7 +4,7 @@ import { ArrowUpRight } from "lucide-react";
 import { getPlatforms, getCatalogCategories } from "@/lib/cmsClient";
 import { Reveal } from "@/components/atlas/motion/Motion";
 import { AtlasPageHeader } from "@/components/atlas/ui/AtlasPageHeader";
-import { RangeRadar } from "@/components/atlas/viz/Diagrams";
+import { AirframePlan, RangeRadar } from "@/components/atlas/viz/Diagrams";
 
 export const metadata: Metadata = {
   title: "Platform catalogue",
@@ -83,6 +83,20 @@ export default async function AtlasPlatformsPage() {
                       aria-hidden="true"
                     />
                   </div>
+
+                  {/* Small plan view, dark-stock: the Atlas edition reads as an
+                      instrument panel, so an airframe is drawn rather than shot. */}
+                  {platform.category !== "Payloads & GCS" && (
+                    <div className="mt-4 h-[118px] w-full border border-border bg-surface/60">
+                      <AirframePlan
+                        compact
+                        kind={platform.category === "VTOL & Fixed-Wing" ? "vtol" : "rotor"}
+                        rotors={platform.slug.includes("h30") ? 6 : 4}
+                        className="size-full p-1.5"
+                        label={`${platform.name} plan view`}
+                      />
+                    </div>
+                  )}
 
                   <p className="mt-3 flex-1 text-[11.5px] leading-[1.6] text-muted">
                     {platform.tagline}

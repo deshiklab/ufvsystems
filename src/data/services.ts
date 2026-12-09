@@ -1,3 +1,4 @@
+import { airframeMedia, fieldMedia } from "@/data/media";
 import type { MemorandumObject, ServicePillar } from "@/types/cms";
 
 /**
@@ -74,8 +75,7 @@ export const memorandumObjects: MemorandumObject[] = [
   },
 ];
 
-const img = (id: string, w = 1400, h = 1000) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
+
 
 export const servicePillars: ServicePillar[] = [
   {
@@ -151,12 +151,7 @@ export const servicePillars: ServicePillar[] = [
       "Universities and research institutes",
     ],
     icon: "Factory",
-    image: {
-      url: img("photo-1581092160562-40aa08e78837"),
-      alt: "Carbon-fibre airframe assembly at the UFV Systems integration works",
-      width: 1400,
-      height: 1000,
-    },
+    image: { ...airframeMedia.core, alt: "Carbon-fibre airframe plates, motors, flight controller and harness laid out for assembly at the Gazipur works" },
     stats: [
       { label: "Local value-add (SKD)", value: "≈55%" },
       { label: "Assembly floor", value: "18,000 ft²" },
@@ -236,12 +231,7 @@ export const servicePillars: ServicePillar[] = [
       "Government disaster authorities",
     ],
     icon: "Compass",
-    image: {
-      url: img("photo-1500382017468-9049fed747ef"),
-      alt: "Aerial view of agricultural land surveyed during a DaaS mapping mission",
-      width: 1400,
-      height: 1000,
-    },
+    image: { ...fieldMedia.ag25Spraying, alt: "UFV-AG25 Pro on a service sortie over paddy — Drone-as-a-Service operations" },
     stats: [
       { label: "Typical mobilisation", value: "10–14 days" },
       { label: "Seasonal coverage", value: "120,000 ha" },
@@ -321,12 +311,7 @@ export const servicePillars: ServicePillar[] = [
       "Research institutions",
     ],
     icon: "Layers",
-    image: {
-      url: img("photo-1451187580459-43490279c0fa"),
-      alt: "Satellite and GIS data visualisation representing UFV autonomous systems",
-      width: 1400,
-      height: 1000,
-    },
+    image: { ...airframeMedia.gcs7, alt: "UFV-GCS-7 field console running mission planning and telemetry — autonomy software and UTM" },
     stats: [
       { label: "Fleet telemetry latency", value: "< 2 s" },
       { label: "Detection mAP (insulators)", value: "0.92" },
@@ -406,12 +391,7 @@ export const servicePillars: ServicePillar[] = [
       "Government training academies",
     ],
     icon: "Wrench",
-    image: {
-      url: img("photo-1581092918056-0c4c3acd3789"),
-      alt: "Technician performing maintenance on a UAV in the UFV MRO workshop",
-      width: 1400,
-      height: 1000,
-    },
+    image: { ...airframeMedia.m8, alt: "UFV-M8 Inspector on the apron — the airframe the MRO workshop and academy train on" },
     stats: [
       { label: "Certified graduates", value: "480+" },
       { label: "Lab installations", value: "17" },

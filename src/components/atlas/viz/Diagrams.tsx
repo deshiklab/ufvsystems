@@ -19,10 +19,20 @@ const LINE = "var(--color-border-strong)";
 
 export function AirframePlan({
   rotors = 4,
+  kind = "rotor",
+  compact = false,
   className,
   label = "Airframe plan view showing motor positions and payload bay",
 }: {
   rotors?: number;
+  /** vtol draws a fixed-wing plan with four lift rotors and a pusher. */
+  kind?: "rotor" | "vtol";
+  /**
+   * Drop the reference rings, crosshair and callouts. At catalogue-card size
+   * those read as noise rather than instrumentation, and the micro-type is
+   * unreadable — the silhouette has to do all the work.
+   */
+  compact?: boolean;
   className?: string;
   label?: string;
 }) {
@@ -41,14 +51,18 @@ export function AirframePlan({
     >
       <title>{label}</title>
 
-      {/* Reference rings */}
-      <circle cx="150" cy="150" r="128" fill="none" stroke={LINE} strokeWidth="0.75" strokeDasharray="2 6" />
-      <circle cx="150" cy="150" r="96" fill="none" stroke={LINE} strokeWidth="0.75" />
-      <circle cx="150" cy="150" r="42" fill="none" stroke={LINE} strokeWidth="0.75" />
+      {!compact && (
+        <>
+          {/* Reference rings */}
+          <circle cx="150" cy="150" r="128" fill="none" stroke={LINE} strokeWidth="0.75" strokeDasharray="2 6" />
+          <circle cx="150" cy="150" r="96" fill="none" stroke={LINE} strokeWidth="0.75" />
+          <circle cx="150" cy="150" r="42" fill="none" stroke={LINE} strokeWidth="0.75" />
 
-      {/* Crosshair */}
-      <line x1="150" y1="6" x2="150" y2="294" stroke={LINE} strokeWidth="0.5" strokeDasharray="3 5" />
-      <line x1="6" y1="150" x2="294" y2="150" stroke={LINE} strokeWidth="0.5" strokeDasharray="3 5" />
+          {/* Crosshair */}
+          <line x1="150" y1="6" x2="150" y2="294" stroke={LINE} strokeWidth="0.5" strokeDasharray="3 5" />
+          <line x1="6" y1="150" x2="294" y2="150" stroke={LINE} strokeWidth="0.5" strokeDasharray="3 5" />
+        </>
+      )}
 
       {/* Arms */}
       {positions.map((p) => (
@@ -76,15 +90,58 @@ export function AirframePlan({
       <rect x="132" y="122" width="36" height="56" rx="10" fill={ACCENT} fillOpacity="0.12" stroke={ACCENT} strokeWidth="1.2" />
       <rect x="140" y="132" width="20" height="26" rx="4" fill="none" stroke={ACCENT} strokeWidth="0.8" opacity="0.7" />
 
-      {/* Heading marker */}
-      <path d="M150 96 l6 10 h-12 z" fill={ACCENT} />
+      {kind === "vtol" && (
+        <g>
+          {/* Wing */}
+          <path
+            d="M26 158 L120 142 L180 142 L274 158 L274 166 L180 152 L120 152 L26 166 Z"
+            fill={ACCENT}
+            fillOpacity="0.12"
+            stroke={ACCENT}
+            strokeWidth="1.2"
+            strokeLinejoin="round"
+          />
+          {/* Fuselage */}
+          <path
+            d="M116 150 C116 132 130 124 150 124 C172 124 188 134 196 146 L197 158 C186 168 170 174 150 174 C130 174 116 166 116 156 Z"
+            fill={ACCENT}
+            fillOpacity="0.16"
+            stroke={ACCENT}
+            strokeWidth="1.3"
+          />
+          {/* V-tail */}
+          <path d="M188 140 L226 118 L230 123 L194 146 Z" fill="none" stroke={ACCENT} strokeWidth="1.1" />
+          <path d="M188 160 L226 182 L230 177 L194 156 Z" fill="none" stroke={ACCENT} strokeWidth="1.1" />
+          {/* Pusher */}
+          <line x1="228" y1="150" x2="248" y2="150" stroke={MUTED} strokeWidth="2" strokeLinecap="round" />
+          {/* Lift rotors on booms */}
+          {[
+            { x: 108, y: 138 },
+            { x: 108, y: 162 },
+            { x: 178, y: 138 },
+            { x: 178, y: 162 },
+          ].map((p) => (
+            <g key={`lift-${p.x}-${p.y}`}>
+              <circle cx={p.x} cy={p.y} r="15" fill={ACCENT} fillOpacity="0.07" stroke={ACCENT} strokeWidth="0.9" />
+              <circle cx={p.x} cy={p.y} r="2.6" fill={ACCENT} />
+            </g>
+          ))}
+          {/* Sensor turret */}
+          <circle cx="140" cy="152" r="7" fill="none" stroke={ACCENT} strokeWidth="1" opacity="0.8" />
+        </g>
+      )}
+
+      {/* Heading marker — meaningless without the crosshair */}
+      {!compact && <path d="M150 96 l6 10 h-12 z" fill={ACCENT} />}
 
       {/* Callouts */}
-      <g fill={MUTED} fontSize="7" fontFamily="var(--font-mono, monospace)" letterSpacing="1">
-        <text x="150" y="292" textAnchor="middle">PLAN · 1:20</text>
-        <text x="12" y="20">MTOW</text>
-        <text x="288" y="20" textAnchor="end">Ø 2.4 M</text>
-      </g>
+      {!compact && (
+        <g fill={MUTED} fontSize="7" fontFamily="var(--font-mono, monospace)" letterSpacing="1">
+          <text x="150" y="292" textAnchor="middle">PLAN · 1:20</text>
+          <text x="12" y="20">MTOW</text>
+          <text x="288" y="20" textAnchor="end">Ø 2.4 M</text>
+        </g>
+      )}
     </svg>
   );
 }

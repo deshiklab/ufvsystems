@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { airframeMedia } from "@/data/media";
 import Link from "next/link";
 import { ArrowRight, Check, Quote } from "lucide-react";
 import { PageHeader, FactGrid } from "@/components/ui/PageHeader";
@@ -94,10 +95,10 @@ export default async function AboutPage() {
           <div className="lg:col-span-5">
             <figure className="group overflow-hidden rounded-lg border border-border bg-stone">
               <Image
-                src="https://images.unsplash.com/photo-1581092918056-0c4c3acd3789?auto=format&fit=crop&w=1200&h=1500&q=80"
-                alt="UFV Systems engineer working on avionics integration at the Gazipur works"
-                width={1200}
-                height={1500}
+                src={airframeMedia.m8.url}
+                alt="UFV-M8 Inspector on the apron, with its gimbal and avionics bay exposed for commissioning"
+                width={airframeMedia.m8.width}
+                height={airframeMedia.m8.height}
                 sizes="(max-width: 1024px) 100vw, 40vw"
                 className="media-zoom aspect-[4/5] w-full object-cover"
               />

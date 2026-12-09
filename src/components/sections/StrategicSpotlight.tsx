@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { airframeMedia } from "@/data/media";
 import Link from "next/link";
 import { ArrowRight, Factory, Globe2, Landmark, Users } from "lucide-react";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -92,10 +93,10 @@ export function StrategicSpotlight() {
           <figure className="relative h-full">
             <div className="relative h-full min-h-[320px] overflow-hidden rounded-lg border border-white/12">
               <Image
-                src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=1400&h=1000&q=80"
-                alt="Precision manufacturing floor with machined aerospace components"
-                width={1400}
-                height={1000}
+                src={airframeMedia.core.url}
+                alt="Carbon-fibre airframe plates, brushless motors, flight controller, battery, harness, propeller and fastener set laid out for assembly"
+                width={airframeMedia.core.width}
+                height={airframeMedia.core.height}
                 sizes="(max-width: 1024px) 100vw, 45vw"
                 className="size-full object-cover"
               />

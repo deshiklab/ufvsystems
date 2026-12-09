@@ -1,22 +1,5 @@
 import type { CatalogCategory, DronePlatform, ProcurementModel } from "@/types/cms";
-
-const U = (id: string, w = 1600, h = 1000) =>
-  `https://images.unsplash.com/${id}?auto=format&fit=crop&w=${w}&h=${h}&q=80`;
-
-const IMG = {
-  hero: "photo-1508614589041-895b88991e3e",
-  agri: "photo-1586771107445-d3ca888129ff",
-  vtol: "photo-1527977966376-1c8408f9f108",
-  inspect: "photo-1473968512647-3e447244af8f",
-  lab: "photo-1581092160562-40aa08e78837",
-  terrace: "photo-1625246333195-78d9c38ad449",
-  satellite: "photo-1451187580459-43490279c0fa",
-  turbines: "photo-1466611653911-95081537e5b7",
-  engineer: "photo-1581092918056-0c4c3acd3789",
-  solar: "photo-1509391366360-2e959784a276",
-  field: "photo-1500382017468-9049fed747ef",
-  hills: "photo-1470071459604-3b5ec3a7fe05",
-} as const;
+import { airframeMedia, fieldMedia } from "@/data/media";
 
 export const catalogCategories: CatalogCategory[] = [
   { id: "cat-all", label: "All Platforms", value: "all" },
@@ -297,12 +280,8 @@ export const products: DronePlatform[] = [
         compatibility: "AG25 · M8 · V15",
       },
     ],
-    image: { url: U(IMG.agri, 1400, 1000), alt: "UFV-AG25 Pro agricultural spraying drone above a rice field", width: 1400, height: 1000 },
-    gallery: [
-      { url: U(IMG.agri, 1200, 800), alt: "AG25 Pro sprayer in field configuration", width: 1200, height: 800 },
-      { url: U(IMG.terrace, 1200, 800), alt: "Agricultural terraces where the AG25 Pro operates", width: 1200, height: 800 },
-      { url: U(IMG.field, 1200, 800), alt: "Crop rows mapped for variable-rate spraying", width: 1200, height: 800 },
-    ],
+    image: airframeMedia.ag25,
+    gallery: [fieldMedia.ag25Spraying, airframeMedia.ag25, airframeMedia.gcs7],
     documents: [
       { id: "doc-ag25-ds", title: "UFV-AG25 Pro datasheet", meta: "PDF · 3.8 MB", type: "datasheet", href: "/documents/ufv-ag25-datasheet.pdf" },
       { id: "doc-ag25-man", title: "Operation & maintenance manual", meta: "PDF · 12.4 MB", type: "manual", href: "/documents/ufv-ag25-manual.pdf" },
@@ -472,12 +451,8 @@ export const products: DronePlatform[] = [
         compatibility: "V15 · M8 · AG25",
       },
     ],
-    image: { url: U(IMG.vtol, 1400, 1000), alt: "UFV-V15 VTOL fixed-wing survey aircraft in flight", width: 1400, height: 1000 },
-    gallery: [
-      { url: U(IMG.vtol, 1200, 800), alt: "V15 in fixed-wing cruise configuration", width: 1200, height: 800 },
-      { url: U(IMG.hills, 1200, 800), alt: "River basin terrain typical of V15 survey missions", width: 1200, height: 800 },
-      { url: U(IMG.satellite, 1200, 800), alt: "Orthomosaic data visualisation from aerial survey", width: 1200, height: 800 },
-    ],
+    image: airframeMedia.v15,
+    gallery: [fieldMedia.v15Flight, airframeMedia.v15, airframeMedia.s1],
     documents: [
       { id: "doc-v15-ds", title: "UFV-V15 Surveyor datasheet", meta: "PDF · 4.1 MB", type: "datasheet", href: "/documents/ufv-v15-datasheet.pdf" },
       { id: "doc-v15-survey", title: "Survey accuracy white paper", meta: "PDF · 2.2 MB", type: "manual", href: "/documents/ufv-v15-accuracy.pdf" },
@@ -642,12 +617,8 @@ export const products: DronePlatform[] = [
         compatibility: "M8 · R4",
       },
     ],
-    image: { url: U(IMG.inspect, 1400, 1000), alt: "UFV-M8 Inspector quadcopter during a utility inspection flight", width: 1400, height: 1000 },
-    gallery: [
-      { url: U(IMG.inspect, 1200, 800), alt: "M8 Inspector holding position near infrastructure", width: 1200, height: 800 },
-      { url: U(IMG.turbines, 1200, 800), alt: "Energy infrastructure inspected by the M8", width: 1200, height: 800 },
-      { url: U(IMG.solar, 1200, 800), alt: "Solar array surveyed with thermal imaging", width: 1200, height: 800 },
-    ],
+    image: airframeMedia.m8,
+    gallery: [fieldMedia.m8Field, airframeMedia.m8, airframeMedia.gcs7],
     documents: [
       { id: "doc-m8-ds", title: "UFV-M8 Inspector datasheet", meta: "PDF · 3.4 MB", type: "datasheet", href: "/documents/ufv-m8-datasheet.pdf" },
       { id: "doc-m8-therm", title: "Thermal inspection field guide", meta: "PDF · 5.0 MB", type: "manual", href: "/documents/ufv-m8-thermal-guide.pdf" },
@@ -797,11 +768,8 @@ export const products: DronePlatform[] = [
         compatibility: "R4",
       },
     ],
-    image: { url: U(IMG.hero, 1400, 1000), alt: "UFV-R4 rapid response drone preparing for a public safety mission", width: 1400, height: 1000 },
-    gallery: [
-      { url: U(IMG.hero, 1200, 800), alt: "R4 folded and ready for backpack transport", width: 1200, height: 800 },
-      { url: U(IMG.hills, 1200, 800), alt: "Coastal terrain typical of disaster response missions", width: 1200, height: 800 },
-    ],
+    image: airframeMedia.r4,
+    gallery: [fieldMedia.r4Field, airframeMedia.r4, airframeMedia.gcs7],
     documents: [
       { id: "doc-r4-ds", title: "UFV-R4 Rapid Response datasheet", meta: "PDF · 2.9 MB", type: "datasheet", href: "/documents/ufv-r4-datasheet.pdf" },
       { id: "doc-r4-sop", title: "Emergency deployment SOP", meta: "PDF · 1.8 MB", type: "manual", href: "/documents/ufv-r4-sop.pdf" },
@@ -956,11 +924,8 @@ export const products: DronePlatform[] = [
         compatibility: "H30",
       },
     ],
-    image: { url: U(IMG.field, 1400, 1000), alt: "UFV-H30 heavy lift drone configured for agricultural spreading", width: 1400, height: 1000 },
-    gallery: [
-      { url: U(IMG.field, 1200, 800), alt: "Aerial spreading across agricultural land", width: 1200, height: 800 },
-      { url: U(IMG.terrace, 1200, 800), alt: "Terrain where ground logistics is difficult", width: 1200, height: 800 },
-    ],
+    image: airframeMedia.h30,
+    gallery: [airframeMedia.h30, airframeMedia.core, airframeMedia.gcs7],
     documents: [
       { id: "doc-h30-ds", title: "UFV-H30 Heavy Lift datasheet", meta: "PDF · 3.1 MB", type: "datasheet", href: "/documents/ufv-h30-datasheet.pdf" },
     ],
@@ -1108,11 +1073,8 @@ export const products: DronePlatform[] = [
         compatibility: "V15S",
       },
     ],
-    image: { url: U(IMG.satellite, 1400, 1000), alt: "UFV-V15S Sentinel surveillance aircraft over coastal water", width: 1400, height: 1000 },
-    gallery: [
-      { url: U(IMG.satellite, 1200, 800), alt: "Coastal and delta terrain monitored by the Sentinel", width: 1200, height: 800 },
-      { url: U(IMG.hills, 1200, 800), alt: "Border terrain surveyed during patrol operations", width: 1200, height: 800 },
-    ],
+    image: airframeMedia.v15s,
+    gallery: [airframeMedia.v15s, fieldMedia.v15Flight, airframeMedia.gcs7],
     documents: [
       { id: "doc-v15s-ds", title: "UFV-V15S Sentinel capability brief", meta: "PDF · 2.4 MB · restricted distribution", type: "datasheet", href: "/documents/ufv-v15s-brief.pdf" },
     ],
@@ -1205,11 +1167,8 @@ export const products: DronePlatform[] = [
       },
     ],
     payloads: [],
-    image: { url: U(IMG.terrace, 1400, 1000), alt: "Multispectral crop analysis over terraced farmland", width: 1400, height: 1000 },
-    gallery: [
-      { url: U(IMG.terrace, 1200, 800), alt: "Crop vigour variation visible in multispectral data", width: 1200, height: 800 },
-      { url: U(IMG.field, 1200, 800), alt: "Field blocks captured for NDVI analysis", width: 1200, height: 800 },
-    ],
+    image: airframeMedia.s1,
+    gallery: [airframeMedia.s1, fieldMedia.ag25Spraying, airframeMedia.v15],
     documents: [
       { id: "doc-s1-ds", title: "UFV-S1 datasheet", meta: "PDF · 1.9 MB", type: "datasheet", href: "/documents/ufv-s1-datasheet.pdf" },
       { id: "doc-s1-cal", title: "Calibration methodology note", meta: "PDF · 1.1 MB", type: "manual", href: "/documents/ufv-s1-calibration.pdf" },
@@ -1313,11 +1272,8 @@ export const products: DronePlatform[] = [
       },
     ],
     payloads: [],
-    image: { url: U(IMG.lab, 1400, 1000), alt: "UFV-GCS-7 rugged ground control station in an integration lab", width: 1400, height: 1000 },
-    gallery: [
-      { url: U(IMG.lab, 1200, 800), alt: "Ground control station hardware on an assembly bench", width: 1200, height: 800 },
-      { url: U(IMG.engineer, 1200, 800), alt: "Engineer commissioning avionics for a field console", width: 1200, height: 800 },
-    ],
+    image: airframeMedia.gcs7,
+    gallery: [airframeMedia.gcs7, airframeMedia.v15, airframeMedia.m8],
     documents: [
       { id: "doc-gcs-ds", title: "UFV-GCS-7 datasheet", meta: "PDF · 2.6 MB", type: "datasheet", href: "/documents/ufv-gcs7-datasheet.pdf" },
       { id: "doc-gcs-man", title: "GCS-7 setup and field guide", meta: "PDF · 4.4 MB", type: "manual", href: "/documents/ufv-gcs7-manual.pdf" },
@@ -1421,11 +1377,8 @@ export const products: DronePlatform[] = [
       },
     ],
     payloads: [],
-    image: { url: U(IMG.lab, 1400, 1000), alt: "Carbon fibre airframe components and avionics on an assembly bench", width: 1400, height: 1000 },
-    gallery: [
-      { url: U(IMG.lab, 1200, 800), alt: "Avionics integration bench at the Gazipur works", width: 1200, height: 800 },
-      { url: U(IMG.engineer, 1200, 800), alt: "Technician assembling a flight controller harness", width: 1200, height: 800 },
-    ],
+    image: airframeMedia.core,
+    gallery: [airframeMedia.core, airframeMedia.h30, airframeMedia.ag25],
     documents: [
       { id: "doc-core-cat", title: "Component catalogue 2026", meta: "PDF · 8.7 MB", type: "catalog", href: "/documents/ufv-component-catalogue.pdf" },
       { id: "doc-core-bom", title: "Sample aircraft BOM", meta: "XLSX · 240 KB", type: "catalog", href: "/documents/ufv-sample-bom.xlsx" },

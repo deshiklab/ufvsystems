@@ -71,8 +71,11 @@ export default async function ServicesPage() {
       />
 
       {/* Sticky rail + deep-dive sections */}
-      <div className="shell grid gap-10 py-14 lg:grid-cols-12 lg:gap-14 lg:py-18">
-        <aside className="lg:col-span-3">
+      {/* minmax(0,1fr) rather than the default auto track: the mobile division
+          rail is a horizontal scroller, and an auto track sizes to its content,
+          which pushed the whole page 56px wide at 390px. */}
+      <div className="shell grid grid-cols-[minmax(0,1fr)] gap-10 py-14 lg:grid-cols-12 lg:gap-14 lg:py-18">
+        <aside className="min-w-0 lg:col-span-3">
           <ServiceSidebar
             items={pillars.map((p) => ({
               id: p.id,
