@@ -109,6 +109,7 @@ export default async function CinematicCapabilitiesPage() {
       </section>
 
       <ClosingPlate
+        image={{ url: cinematicBackdrops.academy.url, alt: "" }}
         title="A requirement that spans two divisions still gets one programme lead."
         description="Tell us what the operation needs to achieve. We will tell you which mix of aircraft, service and software gets there, and who owns the delivery."
         primary={{ label: "Brief an engineer", href: "/baykar/contact?intent=hardware_rfq" }}

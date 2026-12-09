@@ -149,6 +149,7 @@ export default async function CinematicPlatformsPage() {
       </section>
 
       <ClosingPlate
+        image={{ url: cinematicBackdrops.configure.url, alt: "" }}
         title="Send the requirement and we will shortlist two platforms, not nine."
         description="Operating area, payload, endurance, sensor and environment are enough for our engineers to narrow the catalog and quote the supply model that fits."
         primary={{ label: "Request a recommendation", href: "/baykar/contact?intent=hardware_rfq" }}

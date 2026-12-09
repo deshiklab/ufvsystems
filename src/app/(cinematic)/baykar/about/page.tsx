@@ -123,6 +123,7 @@ export default async function CinematicAboutPage() {
       </section>
 
       <ClosingPlate
+        image={{ url: cinematicBackdrops.platforms.url, alt: "" }}
         title="If you build unmanned systems, we should be talking."
         description="Whether you need an airframe, an operations partner, a manufacturing base or a training pipeline — the conversation starts in the same place."
         primary={{ label: "Start an inquiry", href: "/baykar/contact" }}

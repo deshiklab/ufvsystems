@@ -153,6 +153,7 @@ export default async function CinematicAcademyPage() {
       </section>
 
       <ClosingPlate
+        image={{ url: cinematicBackdrops.configure.url, alt: "" }}
         title="Put a number on availability before the first aircraft arrives."
         description="Send the fleet size, the operating tempo and the criticality of an unserviceable airframe. We will propose the AMC tier and the spares holding that match."
         primary={{ label: "Open an MRO ticket", href: "/baykar/contact?intent=mro_support" }}

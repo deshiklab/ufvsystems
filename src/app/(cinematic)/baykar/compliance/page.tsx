@@ -87,6 +87,7 @@ export default async function CinematicCompliancePage() {
       </section>
 
       <ClosingPlate
+        image={{ url: cinematicBackdrops.contact.url, alt: "" }}
         title="Institutional buyers get the clearance file before the quotation."
         description="End-user certification, airspace permissions and spectrum licensing are the long poles in a public-sector programme. We hand over the mapping early so the timeline is honest."
         primary={{ label: "Request institutional briefing", href: "/baykar/contact?intent=gov_institutional" }}

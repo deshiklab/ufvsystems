@@ -149,6 +149,7 @@ export default async function CinematicPartnersPage() {
       </section>
 
       <ClosingPlate
+        image={{ url: cinematicBackdrops.partners.url, alt: "" }}
         title="Data room access starts with an NDA, not a pitch."
         description="Tell us which track you are exploring and the diligence your committee needs. We will send the corporate profile, capability evidence and the financial model summary."
         primary={{ label: "Request data room access", href: "/baykar/contact?intent=jv_investor" }}
