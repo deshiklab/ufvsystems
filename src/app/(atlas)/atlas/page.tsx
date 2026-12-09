@@ -4,7 +4,7 @@ import { getSiteConfig, getPlatforms, getServicePillars } from "@/lib/cmsClient"
 import { products } from "@/data/products";
 import { servicePillars } from "@/data/services";
 import { industries } from "@/data/industries";
-import { Reveal, CountUp } from "@/components/atlas/motion/Motion";
+import { Reveal } from "@/components/atlas/motion/Motion";
 import { AirframePlan, FlightPath, RangeRadar, SectorBars } from "@/components/atlas/viz/Diagrams";
 
 export const metadata = {
@@ -92,7 +92,7 @@ export default async function AtlasHomePage() {
                   {metrics.slice(0, 4).map((metric) => (
                     <div key={metric.id}>
                       <dd className="font-display text-[17px] font-semibold tracking-[-0.02em] text-white">
-                        <CountUp value={metric.value} />
+                        {metric.value}
                       </dd>
                       <dt className="mt-1 font-mono text-[8px] leading-[1.5] tracking-[0.14em] text-muted uppercase">
                         {metric.label}

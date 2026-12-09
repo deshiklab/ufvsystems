@@ -4,7 +4,7 @@ import { getSiteConfig, getServicePillars } from "@/lib/cmsClient";
 import { products } from "@/data/products";
 import { industries } from "@/data/industries";
 import { complianceAuthorities } from "@/data/partnersRoadmap";
-import { Reveal, CountUp } from "@/components/atlas/motion/Motion";
+import { Reveal } from "@/components/atlas/motion/Motion";
 import {
   AirframeDrawing,
   BarSchedule,
@@ -190,11 +190,7 @@ export default async function TraceHomePage() {
                     {config.trustMetrics.slice(0, 4).map((metric) => (
                       <div key={metric.id} className="bg-surface px-4 py-3.5">
                         <p className="font-display text-[19px] leading-none font-semibold tracking-[-0.02em] text-ink">
-                          {/^\d/.test(metric.value) && !/^0\d/.test(metric.value) ? (
-                            <CountUp value={metric.value} />
-                          ) : (
-                            metric.value
-                          )}
+                          {metric.value}
                         </p>
                         <p className="mt-1.5 font-mono text-[7px] leading-[1.4] tracking-[0.13em] text-muted uppercase">
                           {metric.label}

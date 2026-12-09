@@ -3,7 +3,7 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getSiteConfig, getMemorandumObjects } from "@/lib/cmsClient";
 import { leadershipProfiles } from "@/data/partnersRoadmap";
-import { Reveal, CountUp } from "@/components/atlas/motion/Motion";
+import { Reveal } from "@/components/atlas/motion/Motion";
 import { AtlasPageHeader, AtlasSectionHead } from "@/components/atlas/ui/AtlasPageHeader";
 import { ProcessSpine } from "@/components/atlas/viz/Diagrams";
 
@@ -226,7 +226,7 @@ export default async function AtlasAboutPage() {
               {config.trustMetrics.slice(0, 4).map((metric) => (
                 <div key={metric.id} className="bg-paper p-6">
                   <p className="font-display text-[clamp(1.5rem,1.2rem+1vw,2rem)] leading-none font-semibold tracking-[-0.03em] text-white">
-                    <CountUp value={metric.value} />
+                    {metric.value}
                   </p>
                   <p className="mt-2 font-mono text-[8px] tracking-[0.16em] text-muted uppercase">
                     {metric.label}
