@@ -35,6 +35,21 @@ export function chunk<T>(items: T[], size: number): T[][] {
   return out;
 }
 
+/**
+ * Prefix an in-app absolute path with the deployment base path.
+ *
+ * Next.js rewrites `next/link` hrefs and `next/image` URLs with `basePath`,
+ * but a raw `<a href>` or file `download` is emitted verbatim. On a GitHub
+ * Pages project site (served from `/<repo>/`) those links would point outside
+ * the site, so file/asset links run through here.
+ */
+export function assetHref(path: string): string {
+  const base = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
+  if (!base || !path.startsWith("/") || path.startsWith("//")) return path;
+  const normalized = base.replace(/\/$/, "");
+  return `${normalized}${path}`;
+}
+
 /** Build a mailto link with encoded subject and body for fallbacks. */
 export function mailtoHref(email: string, subject?: string, body?: string): string {
   const params = new URLSearchParams();

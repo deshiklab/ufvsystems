@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import { cn } from "@/lib/utils";
 
@@ -97,12 +98,12 @@ export function ServiceSidebar({
           Need a capability that is not listed? Custom engineering is how most of our platforms
           started.
         </p>
-        <a
+        <Link
           href="/contact?intent=hardware_rfq"
           className="mt-2 inline-flex items-center gap-1 text-[11.5px] font-semibold text-cobalt hover:underline"
         >
           Brief an engineer →
-        </a>
+        </Link>
       </div>
 
       {/* Mobile: horizontal rail */}

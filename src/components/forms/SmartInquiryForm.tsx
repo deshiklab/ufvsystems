@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState, useTransition } from "react";
+import Link from "next/link";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useSearchParams } from "next/navigation";
@@ -275,13 +276,13 @@ export function SmartInquiryForm({
           >
             Submit another inquiry
           </button>
-          <a
+          <Link
             href="/products"
             className="inline-flex h-10 items-center gap-1.5 px-2 text-[12.5px] font-semibold text-cobalt hover:underline"
           >
             Browse platforms while you wait
             <ArrowRight className="size-3.5" strokeWidth={2.2} aria-hidden="true" />
-          </a>
+          </Link>
         </div>
       </div>
     );

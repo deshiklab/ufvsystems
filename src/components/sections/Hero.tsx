@@ -1,4 +1,5 @@
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, ArrowUpRight, Play } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { getHero, getHeroMediaStrip } from "@/lib/cmsClient";
@@ -132,13 +133,13 @@ export async function Hero() {
                   </span>
                 ))}
               </span>
-              <a
+              <Link
                 href="/products"
                 className="inline-flex items-center gap-1 font-medium text-cobalt hover:underline"
               >
                 All platforms
                 <ArrowUpRight className="size-3" strokeWidth={2.4} aria-hidden="true" />
-              </a>
+              </Link>
             </div>
           </figure>
         </div>

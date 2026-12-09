@@ -1,8 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, FileDown, MessageSquare } from "lucide-react";
 import { InquiryModal } from "@/components/ui/InquiryModal";
+import { assetHref } from "@/lib/utils";
 import type { DocumentAsset, InquiryDefinition } from "@/types/cms";
 
 /**
@@ -34,7 +36,7 @@ export function ProductQuoteActions({
         </button>
         {datasheet && (
           <a
-            href={datasheet.href}
+            href={assetHref(datasheet.href)}
             download
             className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md border border-border-strong bg-surface px-5 text-[13px] font-semibold text-ink transition-colors hover:bg-stone"
           >
@@ -43,13 +45,13 @@ export function ProductQuoteActions({
             <span className="font-mono text-[10px] font-normal text-muted">PDF</span>
           </a>
         )}
-        <a
-          href={`/contact?intent=daas_rental`}
+        <Link
+          href="/contact?intent=daas_rental"
           className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md border border-border-strong bg-surface px-5 text-[13px] font-semibold text-ink transition-colors hover:bg-stone"
         >
           <MessageSquare className="size-3.5" strokeWidth={2.2} aria-hidden="true" />
           Demo flight
-        </a>
+        </Link>
       </div>
 
       <InquiryModal

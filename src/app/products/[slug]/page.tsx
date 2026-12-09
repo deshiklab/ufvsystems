@@ -16,6 +16,7 @@ import { PlatformCard } from "@/components/ui/PlatformCard";
 import { SectionHeader } from "@/components/ui/SectionHeader";
 import { ProductQuoteActions } from "@/components/sections/ProductQuoteActions";
 import { CtaSection } from "@/components/sections/CtaSection";
+import { assetHref } from "@/lib/utils";
 import {
   getInquiryDefinitions,
   getPlatform,
@@ -280,7 +281,7 @@ export default async function PlatformDetailPage({
                     {platform.documents.map((doc) => (
                       <li key={doc.id}>
                         <a
-                          href={doc.href}
+                          href={assetHref(doc.href)}
                           className="group flex items-start gap-2 py-1"
                           download
                         >
